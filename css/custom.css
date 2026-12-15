@@ -74,3 +74,37 @@
 .text-font-info {
     text-transform: uppercase;
 }
+
+/* Ondas verdes al fondo del hero */
+#hero {
+    position: relative;
+    overflow: hidden;
+}
+#hero .hero-ondas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: auto;
+    z-index: 0;
+    pointer-events: none;
+}
+#hero .container {
+    position: relative;
+    z-index: 1;
+}
+
+@media (min-width: 992px) {
+    #hero .container {
+        padding-left: 21rem;
+    }
+}
+
+@media (max-width: 991.98px) {
+    #hero .hero-ondas {
+        height: 55%;
+        top: auto;
+        bottom: 0;
+        opacity: .85;
+    }
+}

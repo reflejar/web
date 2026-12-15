@@ -505,4 +505,21 @@
         </div>
 
     </body>
+    <script>
+        // Equipo: orden aleatorio dentro de cada fila (3 arriba, 3 abajo)
+        document.addEventListener('DOMContentLoaded', function () {
+            function shuffle(a) {
+                for (var i = a.length - 1; i > 0; i--) {
+                    var j = Math.floor(Math.random() * (i + 1));
+                    var t = a[i]; a[i] = a[j]; a[j] = t;
+                }
+                return a;
+            }
+            document.querySelectorAll('#equipo .row').forEach(function (row) {
+                shuffle(Array.prototype.slice.call(row.children)).forEach(function (card) {
+                    row.appendChild(card);
+                });
+            });
+        });
+    </script>
 </html>

@@ -95,3 +95,9 @@
 }
 
 
+
+@media (min-width: 992px) {
+    #hero h1 {
+        font-size: 6rem;
+    }
+}

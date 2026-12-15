@@ -68,3 +68,9 @@
 .proyectos .proyectos-item .proyectos-item-caption:hover {
     opacity: 1;
 }
+
+/* Titillium (display) va siempre en mayúsculas, según el manual de marca */
+.text-font-titillium,
+.text-font-info {
+    text-transform: uppercase;
+}

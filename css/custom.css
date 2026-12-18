@@ -68,3 +68,46 @@
 .proyectos .proyectos-item .proyectos-item-caption:hover {
     opacity: 1;
 }
+
+/* Titillium (display) va siempre en mayúsculas, según el manual de marca */
+.text-font-titillium,
+.text-font-info {
+    text-transform: uppercase;
+}
+
+/* Ondas verdes al fondo del hero */
+#hero {
+    position: relative;
+    overflow: hidden;
+}
+#hero .hero-ondas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: auto;
+    z-index: 0;
+    pointer-events: none;
+}
+#hero .container {
+    position: relative;
+    z-index: 1;
+}
+
+
+
+@media (min-width: 992px) {
+    #hero h1 {
+        font-size: 6rem;
+    }
+}
+
+/* Equipo: color del nombre por posición (sobrevive al orden aleatorio) */
+#equipo .row:nth-of-type(1) .col-lg-4:nth-child(odd) .card-title,
+#equipo .row:nth-of-type(2) .col-lg-4:nth-child(even) .card-title {
+    color: #F5F5F5;
+}
+#equipo .row:nth-of-type(1) .col-lg-4:nth-child(even) .card-title,
+#equipo .row:nth-of-type(2) .col-lg-4:nth-child(odd) .card-title {
+    color: #CFFF92;
+}

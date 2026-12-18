@@ -1,6 +1,6 @@
 # Web de Reflejar
 
-Sitio de Reflejar (https://reflej.ar) en una sola página estática.
+Sitio de Reflejar (https://somosreflej.ar) en una sola página estática.
 
 ## Arquitectura
 

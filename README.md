@@ -14,11 +14,12 @@ Sitio de Reflejar (https://somosreflej.ar) en una sola página estática.
 ## Secciones
 
 - `#hero` — portada
-- `#que-hacemos` — qué hace Reflejar: servicios, ejes de trabajo, visión, misión y valores
+- `#que-hacemos` — qué hace Reflejar: servicios y ejes de trabajo
 - `#proyectos` — siete placas verticales, una por proyecto
 - `#equipo` — seis tarjetas, tres por fila
 - `#alianzas` — logos de las organizaciones con las que trabaja
 - `#contacto` — botón al formulario de contacto
+- `#nosotros` — visión, misión y valores (al final, antes del footer)
 
 ## Estructura
 

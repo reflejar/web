@@ -4,7 +4,7 @@ Sitio de Reflejar (https://somosreflej.ar) en una sola página estática.
 
 ## Arquitectura
 
-- **HTML plano**: todo el contenido vive en `index.html`. Sin build, sin templating ni generador: se edita el HTML a mano.
+- **HTML plano**: todo el contenido vive en `index.html` y `nosotros.html`. Sin build, sin templating ni generador: se edita el HTML a mano.
 - **Estilos**: Bootstrap 5 copiado en el repo (`css/bootstrap.min.css`) más `css/custom.css`, que concentra los ajustes propios (portada, fondos por sección, tipografías de marca, fotos del equipo).
 - **JS**: `js/bootstrap.bundle.min.js` y un script inline al final de la página que mezcla el orden de las tarjetas del equipo dentro de cada fila en cada carga.
 - **Dependencias externas (CDN)**: Font Awesome 6.3 (íconos), animate.css 4.1.1 (animaciones de entrada), Google Fonts (Lora con itálica y Titillium Web 900) y Google Analytics.
@@ -16,15 +16,17 @@ Sitio de Reflejar (https://somosreflej.ar) en una sola página estática.
 - `#hero` — portada
 - `#que-hacemos` — qué hace Reflejar: servicios y ejes de trabajo
 - `#proyectos` — siete placas verticales, una por proyecto
-- `#equipo` — seis tarjetas, tres por fila
 - `#alianzas` — logos de las organizaciones con las que trabaja
-- `#nosotros` — visión, misión y valores
-- `#contacto` — botón al formulario de contacto (último antes del footer)
+- `#equipo` — seis tarjetas, tres por fila
+- `#contacto` — botón al formulario de contacto
+
+Página aparte: `nosotros.html` — visión, misión y valores (pestaña «Nosotros» del menú).
 
 ## Estructura
 
 ```
-index.html            todo el contenido y el markup
+index.html            home: marcado y contenido
+nosotros.html         visión, misión y valores
 css/                  bootstrap.min.css + custom.css
 js/                   bootstrap.bundle.min.js
 assets/               logos, favicon, ondas y tramas de la portada

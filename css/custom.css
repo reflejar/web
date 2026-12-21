@@ -111,23 +111,3 @@
 #equipo .row:nth-of-type(2) .col-lg-4:nth-child(odd) .card-title {
     color: #CFFF92;
 }
-
-/* ===== Hero (rediseño 2026) ===== */
-#hero .hero-somos {
-    margin-bottom: .5rem;
-    font-size: 1.25rem;
-    line-height: 1.2;
-    color: #232323;
-    animation: hero-entrar .6s ease-out both;
-}
-#hero .hero-somos .text-font-lora {
-    font-weight: 500;
-}
-#hero .hero-somos .text-font-titillium {
-    font-weight: 900;
-    letter-spacing: .02em;
-}
-@keyframes hero-entrar {
-    from { opacity: 0; transform: translateY(12px); }
-    to   { opacity: 1; transform: none; }
-}

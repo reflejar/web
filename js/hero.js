@@ -1,32 +1,40 @@
-// Hero: letras vivas. Portado tal cual de demo-hero-reflejar-v3.html.
+// Hero: letras vivas con frenada gradual. Portado tal cual de demo-hero-reflejar-v5.html.
 (function () {
   // ---------- Lo que se puede ajustar ----------
-  var RITMO = 1;            // menor = mas rapido
+  var FRENO = 10;           // al final, las letras cambian 10 veces mas espaciado que al principio
+  var FRENADA = 45000;      // ms que tarda en llegar a ese paso suave
   var PAUSA = 2100;         // ms que descansa cada composicion
   var RETOQUE = 520;        // ms entre correcciones sueltas durante el descanso
-  var RETOQUE_CHICO = 800;  // idem, para "Reflejar" y "contexto"
-  var SIMBOLO = 85;         // ms que dura cada simbolo
+  var RETOQUE_CHICO = 800;  // idem, para "contexto"
+  var SIMBOLO = 85;         // ms que dura cada simbolo (constante: no se frena)
   var SIMBOLOS = '*#&/+=?%{}[]';
   // Una letra de estilo por caracter. R regular, I italica, B bold, C bold italica,
-  // T Titillium Black (siempre mayuscula), ? al azar. "marca" no usa T ni ?:
-  // se escribe "Reflejar", con mayuscula solo al principio.
+  // T Titillium Black (siempre mayuscula), ? al azar.
   var COMPOSICIONES = [
-    {l1: 'TTTTTTTTTTTTTT', l2: 'IIIIIIIII', ctx: 'RRRRRRRRR', marca: 'IIIIIIII'},
-    {l1: 'TTTTTTTIIIIIII', l2: 'RRRRTTTTT', ctx: 'IIIIIIIIR', marca: 'RRRRIIII'},
-    {l1: '??????????????', l2: '?????????', ctx: 'RRRTTTTTR', marca: 'CIBRICRB'},
-    {l1: 'IIIIIIIIIIIIII', l2: 'TTTTTTTTT', ctx: 'TTTTTTTTR', marca: 'BBBBBBBB'},
-    {l1: 'BBBBRRRRTTTTTT', l2: 'TTTTCCCCC', ctx: 'BBBIIIIIR', marca: 'IIIIBBBB'},
-    {l1: '??????????????', l2: '?????????', ctx: 'CCCCCCCCR', marca: 'RIRCBIRC'}
+    {l1: 'TTTTTTTTTTTTTT', l2: 'IIIIIIIII', ctx: 'RRRRRRRRR'},
+    {l1: 'TTTTTTTIIIIIII', l2: 'RRRRTTTTT', ctx: 'IIIIIIIIR'},
+    {l1: '??????????????', l2: '?????????', ctx: 'RRRTTTTTR'},
+    {l1: 'IIIIIIIIIIIIII', l2: 'TTTTTTTTT', ctx: 'TTTTTTTTR'},
+    {l1: 'BBBBRRRRTTTTTT', l2: 'TTTTCCCCC', ctx: 'BBBIIIIIR'},
+    {l1: '??????????????', l2: '?????????', ctx: 'CCCCCCCCR'}
   ];
-  var TEXTOS = {l1: 'Materializamos', l2: 'tus ideas', ctx: 'contexto.', marca: 'Reflejar'};
+  var TEXTOS = {l1: 'Materializamos', l2: 'tus ideas', ctx: 'contexto.'};
   // ---------------------------------------------
   var FUENTES = {R: '400 100px Lora', I: 'italic 500 100px Lora', B: '700 100px Lora', C: 'italic 700 100px Lora', T: '900 100px "Titillium Web"'};
   var hero = document.getElementById('hero'), boton = document.getElementById('pausa');
   var quieto = matchMedia('(prefers-reduced-motion: reduce)');
-  var pausado = false, relojes = [], piezas = {}, pincel = document.createElement('canvas').getContext('2d'), cache = {};
+  var pausado = false, inicio = 0, relojes = [], piezas = {}, pincel = document.createElement('canvas').getContext('2d'), cache = {};
 
   function azar(t) { return t[Math.floor(Math.random() * t.length)]; }
-  function luego(f, ms) { relojes.push(setTimeout(f, ms * RITMO)); }
+  function luego(f, ms) {                        // tiempo real: simbolos
+    var id = setTimeout(function () { relojes.splice(relojes.indexOf(id), 1); f(); }, ms); relojes.push(id);
+  }
+  // Tiempo que se estira: cuando cambia cada letra. Se frena de forma continua, sin escalones.
+  var LN = Math.log(FRENO), TOPE = FRENADA / LN * (1 - 1 / FRENO);
+  function avance() { return Math.min(1, (performance.now() - inicio) / FRENADA); }   // 0 al empezar, 1 en el paso suave
+  function estirado(t) { return t < FRENADA ? FRENADA / LN * (1 - Math.exp(-LN * t / FRENADA)) : TOPE + (t - FRENADA) / FRENO; }
+  function real(v) { return v < TOPE ? -FRENADA / LN * Math.log(1 - v * LN / FRENADA) : FRENADA + (v - TOPE) * FRENO; }
+  function programar(f, ms) { var t = performance.now() - inicio; luego(f, real(estirado(t) + ms) - t); }
   function medir(t, e) {
     var k = e + t; if (cache[k] === undefined) { pincel.font = FUENTES[e]; cache[k] = pincel.measureText(t).width / 100; } return cache[k];
   }
@@ -72,9 +80,10 @@
       })(veces);
     }
     function componer(patron) {
+      var reparto = 420 + 1700 * avance();      // al principio, en rafaga; al final, de a una
       ls.forEach(function (l, n) {
         var e = patron[n] === '?' ? azar('RIBCT') : patron[n];
-        if (e !== l.e) luego(function () { corregir(n, e, 1 + Math.floor(Math.random() * 3)); }, n * 28 + Math.random() * 420);
+        if (e !== l.e) programar(function () { corregir(n, e, 1 + Math.floor(Math.random() * 3)); }, n * 28 * (1 - avance()) + Math.random() * reparto);
       });
     }
     function retocar(estilos) {
@@ -90,23 +99,20 @@
   }
 
   function parar() { relojes.forEach(clearTimeout); relojes = []; }
-  function suelto(id, estilos, t) { luego(function () { piezas[id].retocar(estilos); }, t); }
+  function suelto(id, estilos, t) { programar(function () { piezas[id].retocar(estilos); }, t); }
   function ciclo(n) {
-    relojes = [];
     var c = COMPOSICIONES[n];
     piezas.l1.componer(c.l1); piezas.l2.componer(c.l2);
-    luego(function () { piezas.ctx.componer(c.ctx); }, 500);
-    luego(function () { piezas.marca.componer(c.marca); }, 1000);
+    programar(function () { piezas.ctx.componer(c.ctx); }, 500);
     var fin = 900 + PAUSA, t, k;
     for (t = 1100, k = 0; t < fin - 300; t += RETOQUE, k++) suelto(k % 3 === 1 ? 'l2' : 'l1', 'RIBCT', t);
     for (t = 1500; t < fin - 100; t += RETOQUE_CHICO) suelto('ctx', 'RIBCT', t);
-    for (t = 200; t < fin - 100; t += RETOQUE_CHICO) if (t < 900 || t > 1700) suelto('marca', 'RIBC', t);
-    luego(function () { ciclo((n + 1) % COMPOSICIONES.length); }, 900 + PAUSA);
+    programar(function () { ciclo((n + 1) % COMPOSICIONES.length); }, 900 + PAUSA);
   }
   function actualizar() {
     parar();
     for (var k in piezas) piezas[k].fijar();
-    if (!pausado && !quieto.matches && !document.hidden) luego(function () { ciclo(1); }, 1400);
+    if (!pausado && !quieto.matches && !document.hidden) luego(function () { inicio = performance.now(); ciclo(1); }, 1400);
   }
   Promise.all(Object.keys(FUENTES).map(function (e) { return document.fonts.load(FUENTES[e]); })).then(function () {
     hero.querySelectorAll('.vivo').forEach(function (el) { piezas[el.dataset.id] = crear(el); });

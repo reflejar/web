@@ -187,3 +187,38 @@
 #hero .hero-linea-h { animation: hero-linea-h .8s 1.1s cubic-bezier(.2,.8,.2,1) both; }
 @keyframes hero-linea-v { from { clip-path: inset(51.11% 0 48.89% 0); } to { clip-path: inset(0); } }
 @keyframes hero-linea-h { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+
+/* ===== Hero: trama verde, desplazamiento muy lento ===== */
+/* Mismo ancho, posición y escala que la imagen original (600x1500 al alto del hero).
+   hero-ondas.png es simétrica arriba/abajo salvo su última fila, que es transparente:
+   cada copia la recorta (1499/1500) y el módulo es exacto, sin costura. */
+#hero .hero-ondas {
+    aspect-ratio: 600 / 1500;
+}
+#hero .hero-ondas-pista {
+    height: 100%;
+    animation: hero-ondas 160s linear infinite;   /* ≈5px/s con un hero de ~800px */
+    animation-play-state: paused;                 /* sin JS o en pausa: quieta */
+}
+#hero.en-marcha .hero-ondas-pista {
+    animation-play-state: running;
+}
+#hero .hero-ondas-pista > span {
+    display: block;
+    height: calc(100% * 1499 / 1500);
+    overflow: hidden;
+}
+#hero .hero-ondas-pista img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+@keyframes hero-ondas {
+    from { transform: translateY(0); }
+    to   { transform: translateY(calc(-100% * 1499 / 1500)); }
+}
+/* El hero mide al menos 100vh: la duración acompaña al alto para seguir cerca de 5px/s */
+@media (max-height: 699px)  { #hero .hero-ondas-pista { animation-duration: 130s; } }
+@media (min-height: 900px)  { #hero .hero-ondas-pista { animation-duration: 195s; } }
+@media (min-height: 1100px) { #hero .hero-ondas-pista { animation-duration: 235s; } }
+@media (min-height: 1300px) { #hero .hero-ondas-pista { animation-duration: 275s; } }

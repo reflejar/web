@@ -168,3 +168,22 @@
 @media (prefers-reduced-motion: reduce) {
     #hero * { animation: none !important; transition: none !important; }
 }
+
+/* ===== Hero: isotipo que se despliega (una sola vez) ===== */
+/* Los rayos salen de la barra: primero el central, después hacia afuera */
+#hero .iso-rayo {
+    transform-box: view-box;
+    transform-origin: 37px 62.75px;
+    animation: iso-rayo .7s cubic-bezier(.2,.8,.2,1) both;
+}
+#hero .iso-rayo-3 { animation-delay: .35s; }
+#hero .iso-rayo-2, #hero .iso-rayo-4 { animation-delay: .47s; }
+#hero .iso-rayo-1, #hero .iso-rayo-5 { animation-delay: .59s; }
+@keyframes iso-rayo { from { transform: scale(0); } to { transform: scale(1); } }
+
+/* Líneas punteadas: se revelan con clip-path desde el isotipo hacia afuera
+   (scale estiraría los guiones). El centro del isotipo está en y=264 de 516.5. */
+#hero .hero-linea-v { animation: hero-linea-v .8s 1.1s cubic-bezier(.2,.8,.2,1) both; }
+#hero .hero-linea-h { animation: hero-linea-h .8s 1.1s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes hero-linea-v { from { clip-path: inset(51.11% 0 48.89% 0); } to { clip-path: inset(0); } }
+@keyframes hero-linea-h { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }

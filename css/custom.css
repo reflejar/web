@@ -111,3 +111,60 @@
 #equipo .row:nth-of-type(2) .col-lg-4:nth-child(odd) .card-title {
     color: #CFFF92;
 }
+
+/* ===== Hero: letras vivas (portado de demo-hero-reflejar-v3.html) ===== */
+#hero .somos {
+    margin: 0 0 .5em;
+    font: 400 clamp(1.3rem, 2.3vw, 1.9rem)/1.2 Lora, serif;
+}
+/* El tamaño del título sale del ancho real de la columna: el peor caso
+   (letra más ancha en cada posición) mide ≈9.1em. */
+#hero .hero-titular {
+    container-type: inline-size;
+}
+#hero h1 {
+    margin: 0;
+    font-size: clamp(2rem, calc((100vw - 1.5rem) / 9.2), 6rem);
+    font-size: clamp(2rem, calc(100cqi / 9.2), 6rem);
+    line-height: 1.2;
+    font-weight: 400;
+}
+
+/* Cada letra es una pieza suelta sobre la misma línea base */
+#hero .vivo { display: block; white-space: nowrap; position: relative; letter-spacing: 0; text-transform: none; }
+#hero .vivo.en-linea { display: inline-block; }
+#hero .vivo > span { line-height: 0; }
+#hero h1 .vivo { height: 1.2em; }
+#hero .vivo .l { display: inline-block; width: 0; white-space: pre; line-height: 0; transition: transform .42s cubic-bezier(.2,.85,.25,1); }
+#hero .vivo .g { display: inline-block; line-height: 0; transform-origin: 50% 0; }
+#hero .R { font-family: Lora, serif; font-weight: 400; font-style: normal; }
+#hero .I { font-family: Lora, serif; font-weight: 500; font-style: italic; }
+#hero .B { font-family: Lora, serif; font-weight: 700; font-style: normal; }
+#hero .C { font-family: Lora, serif; font-weight: 700; font-style: italic; }
+#hero .T { font-family: "Titillium Web", sans-serif; font-weight: 900; font-style: normal; }
+/* 1.1em: el mismo valor que `escala` en js/hero.js. Si cambia uno, cambia el otro. */
+#hero h1 .R, #hero h1 .I, #hero h1 .B, #hero h1 .C { font-size: 1.1em; }
+/* Letra en corrección: símbolo flúor sobre bloque oscuro, como texto seleccionado */
+#hero .vivo .g.S { font: 900 .86em/1.06 "Titillium Web", sans-serif; background: #232323; color: #CFFF92; text-align: center; overflow: hidden; }
+
+/* Botón de pausa (lo muestra js/hero.js; sin JS queda oculto) */
+#hero .hero-pausa {
+    position: absolute;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 2;
+    padding: .35rem .9rem;
+    font: 500 .85rem/1 Lora, serif;
+    font-style: italic;
+    color: #232323;
+    background: rgba(245, 245, 245, .55);
+    border: 1px solid #232323;
+    border-radius: 99px;
+    cursor: pointer;
+}
+#hero .hero-pausa:hover { background: #F5F5F5; }
+#hero .hero-pausa:focus-visible { outline: 2px solid #232323; outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+    #hero * { animation: none !important; transition: none !important; }
+}

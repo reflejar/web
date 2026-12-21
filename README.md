@@ -18,8 +18,8 @@ Sitio de Reflejar (https://somosreflej.ar) en una sola página estática.
 - `#proyectos` — siete placas verticales, una por proyecto
 - `#equipo` — seis tarjetas, tres por fila
 - `#alianzas` — logos de las organizaciones con las que trabaja
-- `#contacto` — botón al formulario de contacto
-- `#nosotros` — visión, misión y valores (al final, antes del footer)
+- `#nosotros` — visión, misión y valores
+- `#contacto` — botón al formulario de contacto (último antes del footer)
 
 ## Estructura
 

@@ -560,24 +560,25 @@ html:not(.js) #proyectos .grupo { max-height: none !important; }
 #alianzas .tit b, #equipo .tit b, #nos .tit b { font: 900 .95em/1 "Titillium Web", sans-serif; text-transform: uppercase; }
 #alianzas .tit { color: #232323; }
 #equipo .tit { color: #F5F5F5; margin-bottom: 0; }
-/* "Trabajamos con": título en una columna de 3/12 y logos en una grilla de 4 columnas
-   (2 en vertical). Cada logo se ve del ancho de la demo (--w); --k y --l descuentan el margen
-   transparente que traen los PNG, sin deformarlos. */
+/* "Trabajamos con": el título arriba, en una línea, y los logos debajo */
 #alianzas { padding: 88px 0; }
-#alianzas .al { display: grid; grid-template-columns: minmax(200px, 3fr) 9fr; gap: 40px; align-items: start; }
-#alianzas .tit-caja { container-type: inline-size; }
-#alianzas .tit { margin: 0; font-size: min(clamp(2.1rem, 3.3vw, 2.9rem), 16.8cqi); }
-#alianzas .tit b { display: block; }
-#alianzas .logos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 44px 32px; }
-#alianzas .logos li { height: 66px; display: flex; align-items: center; justify-content: flex-start; overflow-x: clip; }
-#alianzas .logos img { --k: 1; --l: 0; flex: none; width: calc(min(100%, var(--w)) * var(--k)); max-width: none; height: auto; margin-left: calc(min(100%, var(--w)) * var(--k) * var(--l) * -1); mix-blend-mode: multiply; }
-@media (max-width: 991.98px) {
-    #alianzas .al { grid-template-columns: 1fr; gap: 34px; }
-    #alianzas .tit b { display: inline; }
+#alianzas .tit { margin: 0 0 44px; font-size: clamp(2.1rem, 3.3vw, 2.9rem); }
+/* Logos: desde 992px, una fila de margen a margen con el mismo espacio entre ellos y todos
+   reducidos en la misma proporción (Salta = 13,4% del ancho). Más angosto, celdas centradas
+   (4 o 2 por fila) y la última fila centrada. .lg es el ancho visible del dibujo: --k y --l
+   descuentan el margen transparente de los PNG. */
+#alianzas .logos { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; row-gap: 26px; container-type: inline-size; }
+#alianzas .logos li { flex: 0 0 50%; height: 66px; display: flex; align-items: center; justify-content: center; }
+#alianzas .lg { display: block; width: min(100% - 24px, var(--w) * 1px); overflow-x: clip; }
+#alianzas .lg img { display: block; width: calc(100% * var(--k, 1)); max-width: none; height: auto; margin-left: calc(100% * var(--k, 1) * var(--l, 0) * -1); mix-blend-mode: multiply; }
+@media (min-width: 768px) { #alianzas .logos li { flex-basis: 25%; } }
+@media (min-width: 992px) {
+    #alianzas .logos { flex-wrap: nowrap; justify-content: space-between; column-gap: 28px; }
+    #alianzas .logos li { flex: none; height: auto; }
+    #alianzas .lg { width: calc(var(--w) * .08cqi); }
 }
 @media (max-width: 767.98px) {
     #alianzas { padding: 60px 0; }
-    #alianzas .logos { grid-template-columns: 1fr 1fr; gap: 26px 24px; }
 }
 
 /* ===== Menú: Lora, subrayado de luz y marca en la sección visible ===== */
@@ -691,7 +692,7 @@ footer .logotipo { display: inline-block; width: 150px; height: auto; margin: 8p
     #que-hacemos, #proyectos { padding-top: 56px; padding-bottom: 56px; }
     #equipo > .container.py-5 { padding-top: 56px !important; padding-bottom: 56px !important; }
     #alianzas { padding: 56px 0; }
-    #alianzas .logos { grid-template-columns: repeat(4, 1fr); gap: 26px 24px; }
+    #alianzas .logos li { flex-basis: 25%; }
     #equipo .tit-equipo { margin-top: 0 !important; }
 }
 @media (orientation: landscape) and (max-height: 500px) and (min-width: 576px) and (max-width: 991px) {

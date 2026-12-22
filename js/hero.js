@@ -111,7 +111,6 @@
   }
   function actualizar() {
     parar();
-    hero.classList.toggle('en-marcha', !pausado);   // la trama (CSS) corre solo con esta clase
     for (var k in piezas) piezas[k].fijar();
     if (!pausado && !quieto.matches && !document.hidden) luego(function () { inicio = performance.now(); ciclo(1); }, 1400);
   }

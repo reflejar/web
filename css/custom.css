@@ -560,17 +560,24 @@ html:not(.js) #proyectos .grupo { max-height: none !important; }
 #alianzas .tit b, #equipo .tit b, #nos .tit b { font: 900 .95em/1 "Titillium Web", sans-serif; text-transform: uppercase; }
 #alianzas .tit { color: #232323; }
 #equipo .tit { color: #F5F5F5; margin-bottom: 0; }
-/* "Trabajamos con" vive en la columna angosta: desde 992px va en dos renglones y su tamaño
-   sale del ancho útil de la columna ("TRABAJAMOS" ocupa 5.75em). Arriba queda alineado con
-   la primera fila de logos (.row.mt-5 + .col.mt-5 = 6rem). */
-@media (min-width: 992px) {
-    #alianzas .tit-caja { container-type: inline-size; margin-top: 6rem; }
-    #alianzas .tit { font-size: min(clamp(2.1rem, 4.4vw, 3.5rem), 16.8cqi); margin: 0; }
-    #alianzas .tit b { display: block; }
-}
+/* "Trabajamos con": título en una columna de 3/12 y logos en una grilla de 4 columnas
+   (2 en vertical). Cada logo se ve del ancho de la demo (--w); --k y --l descuentan el margen
+   transparente que traen los PNG, sin deformarlos. */
+#alianzas { padding: 88px 0; }
+#alianzas .al { display: grid; grid-template-columns: minmax(200px, 3fr) 9fr; gap: 40px; align-items: start; }
+#alianzas .tit-caja { container-type: inline-size; }
+#alianzas .tit { margin: 0; font-size: min(clamp(2.1rem, 3.3vw, 2.9rem), 16.8cqi); }
+#alianzas .tit b { display: block; }
+#alianzas .logos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 44px 32px; }
+#alianzas .logos li { height: 66px; display: flex; align-items: center; justify-content: flex-start; overflow-x: clip; }
+#alianzas .logos img { --k: 1; --l: 0; flex: none; width: calc(min(100%, var(--w)) * var(--k)); max-width: none; height: auto; margin-left: calc(min(100%, var(--w)) * var(--k) * var(--l) * -1); mix-blend-mode: multiply; }
 @media (max-width: 991.98px) {
-    #alianzas .tit-caja { margin-top: 3rem; }
-    #alianzas .tit { margin-bottom: 0; }
+    #alianzas .al { grid-template-columns: 1fr; gap: 34px; }
+    #alianzas .tit b { display: inline; }
+}
+@media (max-width: 767.98px) {
+    #alianzas { padding: 60px 0; }
+    #alianzas .logos { grid-template-columns: 1fr 1fr; gap: 26px 24px; }
 }
 
 /* ===== Menú: Lora, subrayado de luz y marca en la sección visible ===== */
@@ -620,12 +627,6 @@ html { scroll-padding-top: 76px; }
 /* Logotipo del pie en SVG: 150px de dibujo, alineado al borde derecho de la columna */
 footer .logotipo { display: inline-block; width: 150px; height: auto; margin: 8px 0 8px; vertical-align: middle; }
 
-/* Logos de "Trabajamos con" con originales sin margen: la caja reproduce la de los PNG de 340x120
-   y el relleno, el margen que traían, así el tamaño visual no cambia */
-#alianzas .logo-n { width: 340px; max-width: 100%; height: auto; aspect-ratio: 340 / 120; box-sizing: border-box; object-fit: contain; }
-#alianzas .logo-salta { padding: 5.88% 5.88% 6.18% 5.88%; }
-#alianzas .logo-inia { padding: 4.71% 24.12% 4.71% 23.82%; }
-#alianzas .logo-ilda { padding: 6.18% 14.71% 6.18% 14.71%; }
 
 /* ===== Celular acostado: poca altura y menos de 992px de ancho =====
    Texto a la izquierda, isotipo a la derecha, todo en una pantalla. */
@@ -688,9 +689,10 @@ footer .logotipo { display: inline-block; width: 150px; height: auto; margin: 8p
     #mainNav .navbar-collapse { max-height: calc(100svh - 59px); overflow-y: auto; overscroll-behavior: contain; }
     /* Menos espacio vertical: unos 56px por sección */
     #que-hacemos, #proyectos { padding-top: 56px; padding-bottom: 56px; }
-    :is(#alianzas, #equipo, #contacto) > .container.py-5 { padding-top: 56px !important; padding-bottom: 56px !important; }
-    #alianzas .container > .row.mt-5:first-child, #alianzas .tit-caja, #equipo .tit-equipo { margin-top: 0 !important; }
-    #alianzas .col-lg-9 > .row.mt-5 { margin-top: 0 !important; }
+    :is(#equipo, #contacto) > .container.py-5 { padding-top: 56px !important; padding-bottom: 56px !important; }
+    #alianzas { padding: 56px 0; }
+    #alianzas .logos { grid-template-columns: repeat(4, 1fr); gap: 26px 24px; }
+    #equipo .tit-equipo { margin-top: 0 !important; }
     #contacto .container > .row.mt-5 { margin-top: 32px !important; }
 }
 @media (orientation: landscape) and (max-height: 500px) and (min-width: 576px) and (max-width: 991px) {

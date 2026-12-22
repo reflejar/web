@@ -277,3 +277,15 @@
 @media (min-width: 768px) and (max-width: 991.98px) {
     #hero { --px: calc((100vw - 720px) / 2 + 14px); --s: 1.91; }
 }
+
+/* ===== Equipo: los nombres se achican solo donde no entran ===== */
+/* El nombre empieza en la mitad de la tarjeta; su palabra más larga
+   ("Villanueva", 5.58em) tiene que entrar en la otra mitad, padding
+   incluido (cqi mide sin padding; .px-5 = 3rem). */
+#equipo .card-body { container-type: inline-size; }
+#equipo .card-title { font-size: min(calc(1.375rem + 1.5vw), 2.5rem, calc((50cqi + 3rem) / 5.65)); }
+
+/* Equipo: aro de luz alrededor de la foto, con mouse o teclado */
+#equipo .profile-image { transition: box-shadow .35s; }
+#equipo .card:hover .profile-image,
+#equipo .card:focus-within .profile-image { box-shadow: 0 0 0 4px #232323, 0 0 0 8px #CFFF92; }

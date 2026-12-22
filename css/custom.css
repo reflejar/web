@@ -627,3 +627,21 @@ footer .logotipo { display: inline-block; width: 150px; height: auto; margin: 8p
 @media (max-width: 767.98px) {
     #que-hacemos { padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
 }
+
+/* ===== Proyectos y productos con el celular acostado ===== */
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 991px) {
+    #proyectos .panel { font-size: 12.5px; line-height: 1.28; padding: 10px; }
+}
+@media (orientation: landscape) and (max-height: 500px) and (min-width: 768px) and (max-width: 991px) {
+    /* Cuatro columnas en los dos grupos; la invitación ocupa el octavo lugar */
+    #proyectos .grilla, #proyectos .g-prod { grid-template-columns: repeat(4, 1fr); gap: 14px 12px; }
+    #proyectos .cta { font-size: 16px; }
+}
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 767.98px) {
+    /* Carrusel con tarjetas a la medida de la altura: --fila acompaña para que el grupo no corte */
+    #proyectos { --ancho: min(46svh, 46vw); --fila: calc(var(--ancho) * 720 / 560 + 110px); }
+    #proyectos .item { flex-basis: var(--ancho); }
+    #proyectos .item .tarjeta { min-width: var(--ancho); }
+    #proyectos .item.fija { width: var(--ancho); }
+    #proyectos .cta { font-size: 15px; }
+}

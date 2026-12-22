@@ -45,6 +45,12 @@
         <link href="css/bootstrap.min.css" rel="stylesheet" />
         <link href="css/custom.css?v=20261221" rel="stylesheet" />
         <!-- Lora con itálica real y Titillium Black -->
+        <!-- Precarga de fuentes del hero: evita que el título cambie de fuente al cargar -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link rel="preload" href="https://fonts.gstatic.com/s/titilliumweb/v19/NaPDcZTIAOhVxoMyOr9n_E7ffEDBGItzYw.woff2" as="font" type="font/woff2" crossorigin />
+        <link rel="preload" href="https://fonts.gstatic.com/s/lora/v37/0QIhMX1D_JOuMw_LIftL.woff2" as="font" type="font/woff2" crossorigin />
+        <link rel="preload" href="https://fonts.gstatic.com/s/lora/v37/0QIvMX1D_JOuMwr7Iw.woff2" as="font" type="font/woff2" crossorigin />
         <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,500;1,600;1,700&family=Titillium+Web:wght@900&display=swap" rel="stylesheet" />
         <!-- Bootstrap JS -->
         <script src="js/bootstrap.bundle.min.js"></script>
@@ -54,11 +60,11 @@
         <!-- Navigation-->
         <nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
             <div class="container">
-                <a class="navbar-brand animate__animated animate__rotateIn animate__slow" href="#page-top"><img src="assets/isotipo.svg" alt="Isotipo de Reflejar"></a>
+                <a class="navbar-brand" href="#page-top"><img src="assets/isotipo.svg" alt="Isotipo de Reflejar"></a>
                 <button class="navbar-toggler text-uppercase font-weight-bold bg-primary text-white rounded" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
                     <i class="fas fa-bars"></i>
                 </button>
-                <div class="collapse navbar-collapse justify-content-center animate__animated animate__fadeIn " id="navbarResponsive">
+                <div class="collapse navbar-collapse justify-content-center" id="navbarResponsive">
                     <ul class="navbar-nav">
                         <li class="nav-item mx-3"><a class="nav-link" href="#que-hacemos">Qué hacemos</a></li>
                         <li class="nav-item mx-3"><a class="nav-link" href="#proyectos">Proyectos</a></li>
@@ -72,7 +78,6 @@
         </nav>
 
         
-        <!-- <div class="min-vh-100 bg-dark animate__animated animate__fadeOutUp"></div> -->
         <div>
             <section class="min-vh-100 bg-info text-dark" id="hero">
                 <img src="assets/hero-ondas.png" class="hero-ondas" alt="">
@@ -135,7 +140,7 @@
                 <button type="button" id="pausa" class="hero-pausa" hidden>Pausar</button>
             </section>
     
-            <section class="min-vh-50 text-dark animate__animated animate__fadeInUp animate__fast animate__delay-1s" id="que-hacemos">
+            <section class="min-vh-50 text-dark" id="que-hacemos">
                 <div class="container py-5">
                     <h1 class="mt-5 text-font-lora text-center">¿Qué hacemos?</h1>
 
@@ -197,7 +202,7 @@
                 </div>
             </section>
 
-            <section class="min-vh-50 bg-info text-dark animate__animated animate__fadeInDown animate__fast animate__delay-1s proyectos" id="proyectos">
+            <section class="min-vh-50 bg-info text-dark proyectos" id="proyectos">
                 <div class="container py-5">
                     <div class="row mt-5">
                         <div class="col-lg-3">
@@ -296,7 +301,7 @@
                 </div>
             </section>
 
-            <section class="min-vh-50 bg-white text-dark animate__animated animate__fadeInDown animate__fast animate__delay-1s" id="alianzas">
+            <section class="min-vh-50 bg-white text-dark" id="alianzas">
                 <div class="container py-5">
                     <div class="row mt-5">
                         <div class="col-lg-3">
@@ -331,7 +336,7 @@
                 </div>
             </section>
 
-            <section class="min-vh-50 bg-dark text-white animate__animated animate__fadeInDown animate__fast animate__delay-1s" id="equipo">
+            <section class="min-vh-50 bg-dark text-white" id="equipo">
                 <div class="container py-5">
                     <h1 class="mt-5 text-font-lora text-white">Estamos a bordo</h1>
 
@@ -457,7 +462,7 @@
                 </div>
             </section>
 
-            <section class="min-vh-50 bg-dark text-white animate__animated animate__fadeInDown animate__fast animate__delay-1s" id="contacto">
+            <section class="min-vh-50 bg-dark text-white" id="contacto">
                 <div class="container py-5">
                     <hr class="border border-2">
                     <div class="row mt-5 justify-content-center text-center">
@@ -471,7 +476,7 @@
                 </div>
             </section>
 
-            <footer class="min-vh-25 bg-dark text-white animate__animated animate__fadeInDown animate__fast animate__delay-1s" id="footer">
+            <footer class="min-vh-25 bg-dark text-white" id="footer">
                 <div class="container py-5">
                     <hr class="border border-2">
                     <div class="row">

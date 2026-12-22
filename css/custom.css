@@ -89,6 +89,16 @@
     z-index: 0;
     pointer-events: none;
 }
+/* Trama en SVG (patrón de la demo final): se repite sin línea ni rombos en la unión.
+   Computadora: 0.4 del alto del hero, como la imagen anterior (escala .93 con 800px de alto).
+   Celular: 96px de ancho y escala .56 (se agranda con --s entre 576 y 991px). */
+#hero .hero-trama { display: block; height: 100%; }
+#hero .hero-trama-compu { width: auto; aspect-ratio: 344 / 860; }
+#hero .hero-trama-cel { display: none; }
+@media (max-width: 991.98px) {
+    #hero .hero-trama-compu { display: none; }
+    #hero .hero-trama-cel { display: block; width: calc(96px * var(--s, 1)); }
+}
 #hero .container {
     position: relative;
     z-index: 1;

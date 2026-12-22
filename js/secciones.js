@@ -70,3 +70,24 @@
     });
   });
 })();
+
+// Menú con el celular acostado: al bajar más de 40px queda solo el botón; al tocarlo vuelve la
+// barra con el menú abierto, que se cierra al elegir un link, al volver a tocar o al seguir bajando.
+(function () {
+  var nav = document.getElementById('mainNav');
+  var menu = document.getElementById('navbarResponsive');
+  if (!nav || !menu) return;
+  var mq = window.matchMedia('(orientation: landscape) and (max-height: 500px) and (max-width: 991px)');
+  var desde = null;
+  function cerrar() { if (menu.classList.contains('show') && window.bootstrap) bootstrap.Collapse.getOrCreateInstance(menu).hide(); }
+  function revisar() {
+    if (!mq.matches) { nav.classList.remove('corta'); return; }
+    nav.classList.toggle('corta', window.scrollY > 40);
+    if (desde !== null && Math.abs(window.scrollY - desde) > 30) cerrar();
+  }
+  menu.addEventListener('show.bs.collapse', function () { if (mq.matches) { nav.classList.add('abierto'); desde = window.scrollY; } });
+  menu.addEventListener('hidden.bs.collapse', function () { nav.classList.remove('abierto'); desde = null; });
+  window.addEventListener('scroll', revisar, { passive: true });
+  if (mq.addEventListener) mq.addEventListener('change', revisar); else mq.addListener(revisar);
+  revisar();
+})();

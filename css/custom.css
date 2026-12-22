@@ -810,3 +810,18 @@ footer .logotipo { display: inline-block; width: 150px; height: auto; margin: 8p
     #nos #cierre { padding-top: 0; padding-bottom: 0; }
 }
 #nos .vb { white-space: pre; transform-origin: 0 50%; }
+
+/* ===== Menú con el celular acostado: al bajar queda solo el botón ===== */
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 991px) {
+    html { scroll-padding-top: 16px; }
+    #mainNav { transition: background-color .3s ease; }
+    #mainNav .navbar-brand { transition: transform .3s ease, opacity .3s ease; }
+    #mainNav .navbar-toggler { min-width: 44px; min-height: 44px; pointer-events: auto; transition: box-shadow .3s ease; }
+    #mainNav.corta:not(.abierto):not(:has(:focus-visible)) { background-color: transparent !important; pointer-events: none; }
+    #mainNav.corta:not(.abierto):not(:has(:focus-visible)) .navbar-brand { transform: translateY(-60px); opacity: 0; }
+    #mainNav.corta:not(.abierto) .navbar-toggler { box-shadow: 0 0 0 2px #23232366; }
+    #mainNav.abierto { background-color: rgba(16, 16, 16, .95) !important; } /* .navbar trae !important en bootstrap.min.css */
+}
+@media (prefers-reduced-motion: reduce) {
+    #mainNav, #mainNav .navbar-brand, #mainNav .navbar-toggler { transition: none; }
+}

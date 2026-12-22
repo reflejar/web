@@ -4,7 +4,7 @@
   var quieto = matchMedia('(prefers-reduced-motion: reduce)').matches,
       SIM = '*#&/+=?%{}[]';
   if (!('IntersectionObserver' in window)) {
-    document.querySelectorAll('.tit, #que-hacemos .intro, #que-hacemos .serv').forEach(function (x) { x.classList.add('ver', 'pasa'); });
+    document.querySelectorAll('.tit, #que-hacemos .intro, #nos .intro, #que-hacemos .serv').forEach(function (x) { x.classList.add('ver', 'pasa'); });
     return;
   }
 
@@ -18,10 +18,16 @@
     }, i * 110 + 80);
   }
 
-  function mirar(sel, margen, f) {
+  // escalon (opcional): demora entre los que entran juntos, en ms
+  function mirar(sel, margen, f, escalon) {
     var o = new IntersectionObserver(function (es) {
+      var k = 0;
       es.forEach(function (e) {
-        if (e.isIntersecting) { o.unobserve(e.target); e.target.classList.add('ver'); if (f) f(e.target); }
+        if (!e.isIntersecting) return;
+        o.unobserve(e.target);
+        var x = e.target, ms = quieto ? 0 : (escalon || 0) * k++;
+        function ya() { x.classList.add('ver'); if (f) f(x); }
+        if (ms) setTimeout(ya, ms); else ya();
       });
     }, { rootMargin: '0px 0px -' + margen + ' 0px', threshold: .3 });
     document.querySelectorAll(sel).forEach(function (x) { o.observe(x); });
@@ -30,11 +36,15 @@
   // Títulos: el haz compartido se activa con .pasa
   mirar('.tit', '22%', function (x) { x.classList.add('pasa'); });
   mirar('#que-hacemos .intro', '15%');
+  mirar('#nos .intro', '12%');
   mirar('#que-hacemos .serv', '12%', function (x) {
     var n = innerWidth > 991 ? +x.style.getPropertyValue('--n') : 0;
     if (innerWidth <= 991) x.style.setProperty('--n', 0);
     icono(x, n);
   });
+
+  // Para js/nosotros.js
+  window.Reflejar = { mirar: mirar, simbolo: function () { return SIM[Math.random() * SIM.length | 0]; }, quieto: quieto };
 })();
 
 // Menú: marca la sección visible (aria-current) y cierra el menú desplegado al elegir

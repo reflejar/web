@@ -483,9 +483,9 @@ html:not(.js) #proyectos .grupo { max-height: none !important; }
 #que-hacemos .intro p { margin: 0 0 1.1em; max-width: 34em; text-wrap: pretty; }
 #que-hacemos .intro p:last-child { margin: 0; font-style: italic; font-weight: 500; }
 /* Resaltado: la luz pasa por la frase y la deja marcada */
-#que-hacemos mark { color: inherit; background: linear-gradient(var(--luz), var(--luz)) 0 55%/100% 1.22em no-repeat; padding: 0 .14em; margin: 0 -.14em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-.js #que-hacemos mark { background-size: 0 1.22em; }
-.js #que-hacemos .ver mark { animation: qh-marca .8s cubic-bezier(.45,0,.25,1) .55s both; }
+:is(#que-hacemos, #nos) mark { color: inherit; background: linear-gradient(var(--luz), var(--luz)) 0 55%/100% 1.22em no-repeat; padding: 0 .14em; margin: 0 -.14em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.js :is(#que-hacemos, #nos) mark { background-size: 0 1.22em; }
+.js :is(#que-hacemos, #nos) .ver mark { animation: qh-marca .8s cubic-bezier(.45,0,.25,1) .55s both; }
 @keyframes qh-marca { from { background-size: 0 1.22em; } to { background-size: 100% 1.22em; } }
 /* Servicios */
 #que-hacemos .lista { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 clamp(20px, 2.4vw, 36px); }
@@ -524,14 +524,14 @@ html:not(.js) #proyectos .grupo { max-height: none !important; }
 }
 @media (prefers-reduced-motion: reduce) {
     #que-hacemos *, #que-hacemos *::before { animation: none !important; transition: none !important; }
-    .js #que-hacemos mark { background-size: 100% 1.22em; }
+    .js :is(#que-hacemos, #nos) mark { background-size: 100% 1.22em; }
     .js #que-hacemos .serv > div { opacity: 1; }
     .js #que-hacemos .serv::before { transform: none; }
 }
 
 /* ===== Títulos de Alianzas y Equipo (demo-etapa2-final.html) ===== */
-#alianzas .tit, #equipo .tit { --luz: #CFFF92; margin: 0 0 34px; font: italic 500 clamp(2.1rem, 4.4vw, 3.5rem)/1.06 Lora, serif; }
-#alianzas .tit b, #equipo .tit b { font: 900 .95em/1 "Titillium Web", sans-serif; text-transform: uppercase; }
+#alianzas .tit, #equipo .tit, #nos .tit { --luz: #CFFF92; margin: 0 0 34px; font: italic 500 clamp(2.1rem, 4.4vw, 3.5rem)/1.06 Lora, serif; }
+#alianzas .tit b, #equipo .tit b, #nos .tit b { font: 900 .95em/1 "Titillium Web", sans-serif; text-transform: uppercase; }
 #alianzas .tit { color: #232323; }
 #equipo .tit { color: #F5F5F5; margin-bottom: 0; }
 /* "Trabajamos con" vive en la columna angosta: desde 992px va en dos renglones y su tamaño
@@ -652,14 +652,10 @@ footer .logotipo { display: inline-block; width: 150px; height: auto; margin: 8p
     #mainNav .navbar-collapse { max-height: calc(100svh - 59px); overflow-y: auto; overscroll-behavior: contain; }
     /* Menos espacio vertical: unos 56px por sección */
     #que-hacemos, #proyectos { padding-top: 56px; padding-bottom: 56px; }
-    :is(#alianzas, #equipo, #contacto, #nosotros) > .container.py-5 { padding-top: 56px !important; padding-bottom: 56px !important; }
+    :is(#alianzas, #equipo, #contacto) > .container.py-5 { padding-top: 56px !important; padding-bottom: 56px !important; }
     #alianzas .container > .row.mt-5:first-child, #alianzas .tit-caja, #equipo .tit-equipo { margin-top: 0 !important; }
     #alianzas .col-lg-9 > .row.mt-5 { margin-top: 0 !important; }
     #contacto .container > .row.mt-5 { margin-top: 32px !important; }
-    #nosotros.min-vh-100 { min-height: 0 !important; }
-    #nosotros > .container.py-5 { padding-top: calc(59px + 56px) !important; }
-    #nosotros .container > .row.mt-5:first-child, #nosotros .col-lg-8 > h1:first-child { margin-top: 0 !important; }
-    #nosotros .col-lg-8 > h1:first-child + p { margin-top: 24px !important; margin-bottom: 24px !important; }
 }
 @media (orientation: landscape) and (max-height: 500px) and (min-width: 576px) and (max-width: 991px) {
     /* Equipo: en tres columnas la foto no entra; dos columnas con las seis personas seguidas,
@@ -669,3 +665,112 @@ footer .logotipo { display: inline-block; width: 150px; height: auto; margin: 8p
     #equipo > .container > .row { display: contents; }
     #equipo > .container > .row > * { width: auto; max-width: none; padding: 0; margin: 0; }
 }
+
+/* ===== nosotros.html (portado de demo-nosotros-v7.html) =====
+   Todo limitado a #nos. Reutiliza .tit y .haz (títulos), el resaltado de mark y las
+   animaciones qh-linea y qh-entra; las entradas las pone js/secciones.js con .ver */
+#nos { --luz: #CFFF92; }
+#nos .sec { padding: 84px max(clamp(16px, 5vw, 76px), env(safe-area-inset-right)) 84px max(clamp(16px, 5vw, 76px), env(safe-area-inset-left)); font-family: Lora, serif; overflow: clip; color: #232323; }
+#nos .tit { color: inherit; margin: 0 0 30px; }
+#nos .cla { background: #F5F5F5; }
+#nos .dos { display: grid; grid-template-columns: 5fr 7fr; gap: 40px; align-items: start; }
+#nos .lead { font-size: clamp(1.13rem, 1.65vw, 1.42rem); line-height: 1.55; margin: 0; max-width: 34em; text-wrap: pretty; }
+#nos .lead em { font-weight: 500; }
+/* Apertura: la pregunta y la trama del inicio a la derecha */
+#nos #apertura { position: relative; background: #232323; color: #F5F5F5; min-height: 88vh; display: flex; flex-direction: column; justify-content: center; padding-top: 110px; padding-bottom: 70px; }
+#apertura .tr { position: absolute; right: 0; top: 0; width: 160px; height: 100%; }
+#apertura .preg { position: relative; margin: 0; padding-right: 184px; font: italic 500 clamp(2.15rem, 6.2vw, 5.4rem)/1.08 Lora, serif; color: #F5F5F5; }
+#apertura .ln { display: block; }
+#apertura .cam { font: 900 1.72em/.98 "Titillium Web", sans-serif; height: .98em; margin: .02em 0 .06em -.03em; white-space: nowrap; }
+#apertura .cam span { display: inline-block; }
+#apertura .cam .R { font: 400 1em/1 Lora, serif; }
+#apertura .cam .I { font: italic 500 1em/1 Lora, serif; }
+#apertura .cam .B { font: 700 1em/1 Lora, serif; }
+#apertura .cam .T { font: 900 1em/1 "Titillium Web", sans-serif; }
+#apertura .cam .S { font: 900 .84em/1.12 "Titillium Web", sans-serif; background: #CFFF92; color: #232323; text-align: center; }
+/* Visión: verbos del tamaño del párrafo; .fan reserva el lugar de cada uno */
+#nos #vision { background: #C3B7FF; padding-top: 104px; padding-bottom: 104px; }
+#vision mark { margin-right: 0; }
+#nos .verbos { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1em .3em; margin: 1.05em 0 0; padding: 0; list-style: none; font-size: clamp(1.13rem, 1.65vw, 1.42rem); line-height: 1.55; }
+#nos .verbos li { display: grid; justify-items: start; align-items: baseline; }
+#nos .verbos li > * { grid-area: 1 / 1; white-space: pre; }
+#nos .verbos .util > span { white-space: normal; }
+#nos .fan { visibility: hidden; }
+#nos .vb span { display: inline-block; }
+#nos .vb .t { font: 900 .8em/1.3 "Titillium Web", sans-serif; text-transform: uppercase; color: #232323; }
+#nos .vb .s { background: #232323; color: #CFFF92; font: 900 .72em/1.25 "Titillium Web", sans-serif; padding: 0 .05em; }
+#nos .util { font: 900 .94em/1.3 "Titillium Web", sans-serif; text-transform: uppercase; }
+#nos .util i { font: 400 1.06em/1.2 Lora, serif; text-transform: none; }
+/* Misión: el título queda fijo mientras pasa la lista */
+#mision .dos { row-gap: 52px; }
+#mision .tit { position: sticky; top: 112px; margin: 0; grid-row: 1 / 3; }
+#mision .intro, #mision .mis { grid-column: 2; }
+#nos .mis { list-style: none; margin: 0; padding: 0; }
+#nos .mis li { position: relative; padding: 17px 0 17px 58px; font-size: clamp(1.13rem, 1.75vw, 1.5rem); line-height: 1.35; }
+#nos .mis em { font-weight: 500; }
+#nos .mis li::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: #232323; transform-origin: 0 50%; }
+#nos .fx { position: absolute; left: 0; top: calc(17px + .28em); width: 36px; height: 20px; fill: #232323; transition: transform .4s cubic-bezier(.16,1,.3,1); }
+#nos .mis li:hover .fx { transform: translateX(9px); }
+.js #nos .mis li::before { transform: scaleX(0); }
+.js #nos .mis li > span, .js #nos .mis .fx { opacity: 0; }
+.js #nos .mis li.ver::before { animation: qh-linea .7s cubic-bezier(.16,1,.3,1) both; }
+.js #nos .mis li.ver > span { animation: qh-entra .6s cubic-bezier(.16,1,.3,1) .08s both; }
+.js #nos .mis li.ver .fx { animation: nos-flecha .6s cubic-bezier(.16,1,.3,1) .2s forwards; }
+@keyframes nos-flecha { from { opacity: 0; transform: translateX(-22px); } to { opacity: 1; } }
+/* Valores: el número y su texto arrancan en la línea del título */
+#nos #valores { background: #E3FDC2; padding-bottom: 150px; }
+#nos .vals { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 44px clamp(24px, 4vw, 64px); }
+#nos .vals li { position: relative; }
+#nos .vals li:nth-child(3n+2) { top: 56px; }
+#nos .vals li:nth-child(3n) { top: 112px; }
+#nos .num { position: relative; display: inline-flex; align-items: center; width: 1.62em; height: 1.32em; padding-left: .2em; margin: 0 0 8px -.245em; font: 400 clamp(2.6rem, 4.6vw, 3.9rem)/1 Lora, serif; background: linear-gradient(#232323, #232323) 0 0/0 100% no-repeat; transition: background-size .4s cubic-bezier(.16,1,.3,1), color .2s .08s; }
+#nos .vals li:hover .num, #nos .num.S { background-size: 100% 100%; color: #CFFF92; }
+#nos .num.S { transition: none; font: 900 clamp(2.4rem, 4.2vw, 3.6rem)/1 "Titillium Web", sans-serif; height: 1.43em; width: 1.755em; padding: 0; justify-content: center; margin-left: -.265em; }
+#nos .vals p { margin: 0; font-size: clamp(1.2rem, 1.85vw, 1.6rem); line-height: 1.28; font-weight: 500; text-wrap: balance; }
+.js #nos .vals li { opacity: 0; }
+.js #nos .vals li.ver { animation: qh-entra .7s cubic-bezier(.16,1,.3,1) both; }
+/* Cierre: dos salidas grandes */
+#nos #cierre { background: #232323; color: #F5F5F5; padding-top: 0; padding-bottom: 0; display: grid; grid-template-columns: 3fr 2fr; }
+#nos .sal { display: flex; align-items: center; justify-content: space-between; gap: 24px; color: inherit; text-decoration: none; padding: 52px clamp(20px, 3vw, 44px); margin-left: calc(-1 * clamp(20px, 3vw, 44px)); font: italic 500 clamp(1.5rem, 2.7vw, 2.3rem)/1.15 Lora, serif; background: linear-gradient(#CFFF92, #CFFF92) 0 0/0 100% no-repeat; transition: background-size .5s cubic-bezier(.16,1,.3,1), color .15s .06s; }
+#nos .sal + .sal { margin: 0 calc(-1 * clamp(20px, 3vw, 44px)) 0 0; border-left: 2px solid #494F43; }
+#nos .sal b { font: 900 .95em/1 "Titillium Web", sans-serif; text-transform: uppercase; }
+#nos .sal .fx { position: static; flex: none; width: 52px; height: 28px; fill: currentColor; }
+#nos .sal:hover, #nos .sal:focus-visible, #nos .sal:active { background-size: 100% 100%; color: #232323; }
+#nos .sal:hover .fx, #nos .sal:focus-visible .fx { transform: translateX(10px); }
+#nos .sal:focus-visible { outline: 2px solid #CFFF92; outline-offset: -6px; }
+@media (max-width: 767.98px) {
+    #nos .sec { padding-top: 60px; padding-bottom: 60px; }
+    #nos #apertura { padding-top: 96px; padding-bottom: 56px; min-height: 78svh; }
+    #apertura .tr { height: 280%; transform: scale(.36); transform-origin: 100% 0; }
+    #apertura .preg { font-size: min(9.2vw, 3rem); padding-right: 70px; }
+    #apertura .cam { font-size: 1.55em; }
+    #nos #vision { padding-top: 64px; padding-bottom: 64px; }
+    #nos .util { font-size: 1.35rem; }
+    #nos .dos { grid-template-columns: 1fr; gap: 4px; }
+    #mision .dos { row-gap: 26px; }
+    #mision .tit { position: relative; top: 0; grid-row: auto; }
+    #mision .intro, #mision .mis { grid-column: 1; }
+    #nos .mis li { padding-left: 50px; }
+    #nos #valores { padding-bottom: 64px; }
+    #nos .vals { grid-template-columns: 1fr; gap: 0; }
+    #nos .vals li, #nos .vals li:nth-child(n) { top: 0; display: grid; grid-template-columns: 62px 1fr; align-items: center; gap: 14px; padding: 12px 0; border-top: 2px solid #232323; }
+    #nos .num, #nos .num.S { font-size: 2.3rem; width: 66px; height: 52px; margin: 0 0 0 -9px; }
+    #nos #cierre { grid-template-columns: 1fr; padding: 0; }
+    #nos .sal, #nos .sal + .sal { margin: 0; padding: 30px max(clamp(16px, 5vw, 76px), env(safe-area-inset-left)); border-left: 0; }
+    #nos .sal + .sal { border-top: 2px solid #494F43; }
+}
+@media (prefers-reduced-motion: reduce) {
+    #nos *, #nos *::before { animation: none; transition: none; }
+    .js #nos .mis li > span, .js #nos .mis .fx, .js #nos .vals li { opacity: 1; }
+    .js #nos .mis li::before { transform: none; }
+}
+/* nosotros.html con el celular acostado: la apertura entra en una pantalla y las secciones
+   mantienen unos 56px de espacio vertical */
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 991px) {
+    #nos .sec, #nos #vision, #nos #valores { padding-top: 56px; padding-bottom: 56px; }
+    #nos #apertura { min-height: 100svh; padding-top: 75px; padding-bottom: 16px; }
+    #apertura .preg { font-size: min(6.2vw, 13svh); }
+    #nos #valores { padding-bottom: 56px; }
+    #nos #cierre { padding: 0; }
+}
+#nos .vb { white-space: pre; transform-origin: 0 50%; }

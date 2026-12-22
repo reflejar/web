@@ -645,3 +645,27 @@ footer .logotipo { display: inline-block; width: 150px; height: auto; margin: 8p
     #proyectos .item.fija { width: var(--ancho); }
     #proyectos .cta { font-size: 15px; }
 }
+
+/* ===== Resto del sitio con el celular acostado ===== */
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 991px) {
+    /* Menú desplegado: con poca altura se desplaza y muestra todos los links */
+    #mainNav .navbar-collapse { max-height: calc(100svh - 59px); overflow-y: auto; overscroll-behavior: contain; }
+    /* Menos espacio vertical: unos 56px por sección */
+    #que-hacemos, #proyectos { padding-top: 56px; padding-bottom: 56px; }
+    :is(#alianzas, #equipo, #contacto, #nosotros) > .container.py-5 { padding-top: 56px !important; padding-bottom: 56px !important; }
+    #alianzas .container > .row.mt-5:first-child, #alianzas .tit-caja, #equipo .tit-equipo { margin-top: 0 !important; }
+    #alianzas .col-lg-9 > .row.mt-5 { margin-top: 0 !important; }
+    #contacto .container > .row.mt-5 { margin-top: 32px !important; }
+    #nosotros.min-vh-100 { min-height: 0 !important; }
+    #nosotros > .container.py-5 { padding-top: calc(59px + 56px) !important; }
+    #nosotros .container > .row.mt-5:first-child, #nosotros .col-lg-8 > h1:first-child { margin-top: 0 !important; }
+    #nosotros .col-lg-8 > h1:first-child + p { margin-top: 24px !important; margin-bottom: 24px !important; }
+}
+@media (orientation: landscape) and (max-height: 500px) and (min-width: 576px) and (max-width: 991px) {
+    /* Equipo: en tres columnas la foto no entra; dos columnas con las seis personas seguidas,
+       en una sola grilla, así nadie queda solo en una fila. El orden aleatorio no cambia. */
+    #equipo > .container { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; row-gap: 32px; }
+    #equipo > .container > :not(.row) { grid-column: 1 / -1; }
+    #equipo > .container > .row { display: contents; }
+    #equipo > .container > .row > * { width: auto; max-width: none; padding: 0; margin: 0; }
+}

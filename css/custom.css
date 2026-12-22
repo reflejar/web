@@ -169,17 +169,35 @@
     #hero * { animation: none !important; transition: none !important; }
 }
 
-/* ===== Hero: isotipo que se despliega (una sola vez) ===== */
-/* Los rayos salen de la barra: primero el central, después hacia afuera */
-#hero .iso-rayo {
-    transform-box: view-box;
-    transform-origin: 37px 62.75px;
-    animation: iso-rayo .7s cubic-bezier(.2,.8,.2,1) both;
-}
-#hero .iso-rayo-3 { animation-delay: .35s; }
-#hero .iso-rayo-2, #hero .iso-rayo-4 { animation-delay: .47s; }
-#hero .iso-rayo-1, #hero .iso-rayo-5 { animation-delay: .59s; }
-@keyframes iso-rayo { from { transform: scale(0); } to { transform: scale(1); } }
+/* ===== Hero: isotipo (demo v8). La luz llega primero: llena de verde y deja negro a su paso ===== */
+#hero .iso-luz { stroke-width: 34; }
+#hero .iso-neon, #hero .iso-foco { fill: #CFFF92; opacity: 0; }
+#hero .iso-sombra { opacity: 0; }
+#hero .iso-luz { fill: none; stroke: #CFFF92; opacity: 0; }
+#hero .base path, #hero .base circle, #hero .iso-haz { transform-box: view-box; }
+#hero .iso-haz, #hero .iso-neon, #hero .iso-rayo { transform-origin: var(--o); }
+#hero .iso-haz-1 { --o: 27.23px 58.63px; --a: -44.8deg; }
+#hero .iso-haz-2 { --o: 33px 53.48px; --a: -14.9deg; }
+#hero .iso-haz-3 { --o: 33px 62.83px; --a: 0deg; }
+#hero .iso-haz-4 { --o: 33px 72.32px; --a: 15deg; }
+#hero .iso-haz-5 { --o: 26.51px 67.84px; --a: 45deg; }
+#hero .iso-punto, #hero .iso-foco, #hero .iso-sombra { transform-origin: 11.72px 62.75px; }
+#hero .iso-punto { animation: iso-punto .45s cubic-bezier(.16,1,.3,1) .1s both; }
+#hero .iso-barra { transform-origin: 37px 62.75px; animation: iso-barra .6s cubic-bezier(.16,1,.3,1) .25s both; }
+#hero .iso-foco { animation: iso-foco .62s .5s; }
+#hero .iso-sombra { animation: iso-sombra .62s .5s; }
+#hero .iso-neon { animation: iso-neon .95s .68s both; }
+#hero .iso-rayo { animation: iso-rayo .62s cubic-bezier(.6,0,.15,1) .96s both; }
+#hero .iso-haz { animation: iso-golpe .9s .68s; }
+@keyframes iso-punto { from { transform: scale(0); } }
+@keyframes iso-barra { from { transform: scaleY(0); } }
+@keyframes iso-foco { 0% { opacity: 1; transform: scale(0); animation-timing-function: cubic-bezier(.16,1,.3,1); } 45%, 99% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1); } }
+@keyframes iso-sombra { 0%, 30% { opacity: 1; transform: scale(0); animation-timing-function: cubic-bezier(.6,0,.15,1); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes iso-neon { 0% { opacity: 1; transform: rotate(var(--a)) scale(0,1) rotate(calc(var(--a)*-1)); animation-timing-function: cubic-bezier(.16,1,.3,1); } 60%, 94% { opacity: 1; transform: rotate(var(--a)) scale(1,1) rotate(calc(var(--a)*-1)); } 95%, 100% { opacity: 0; transform: rotate(var(--a)) scale(1,1) rotate(calc(var(--a)*-1)); } }
+@keyframes iso-rayo { from { transform: rotate(var(--a)) scale(0,1) rotate(calc(var(--a)*-1)); } to { transform: rotate(var(--a)) scale(1,1) rotate(calc(var(--a)*-1)); } }
+@keyframes iso-golpe { 0% { transform: rotate(var(--a)) scale(1,1) rotate(calc(var(--a)*-1)); animation-timing-function: cubic-bezier(.16,1,.3,1); } 45% { transform: rotate(var(--a)) scale(1.12,1) rotate(calc(var(--a)*-1)); animation-timing-function: cubic-bezier(.5,0,.2,1); } 100% { transform: rotate(var(--a)) scale(1,1) rotate(calc(var(--a)*-1)); } }
+
+
 
 /* Líneas punteadas: se revelan con clip-path desde el isotipo hacia afuera
    (scale estiraría los guiones). El centro del isotipo está en y=264 de 516.5. */

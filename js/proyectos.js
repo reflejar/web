@@ -127,17 +127,16 @@
   addEventListener('load', todasLasBarras);
   todasLasBarras();
 
-  // ---- Entradas, una sola vez
+  // ---- Entradas: con mirar() de js/secciones.js, que se carga después (por eso DOMContentLoaded).
+  // Al regresar, el título repite su haz; las tarjetas no tienen luz propia y quedan quietas.
   var h = sec.querySelector('h2');
-  if (!('IntersectionObserver' in window)) {
-    h.classList.add('ver'); items.concat(sec.querySelector('.item.fija')).forEach(function (x) { x.classList.add('ver'); });
-    return;
-  }
-  new IntersectionObserver(function (es, o) {
-    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('ver'); if (e.target === h) h.classList.add('pasa'); o.unobserve(e.target); } });
-  }, { rootMargin: '0px 0px -45% 0px', threshold: 1 }).observe(h);
-  var io = new IntersectionObserver(function (es, o) {
-    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('ver'); o.unobserve(e.target); } });
-  }, { rootMargin: '0px 0px -12% 0px', threshold: .12 });
-  sec.querySelectorAll('.item').forEach(function (x) { io.observe(x); });
+  document.addEventListener('DOMContentLoaded', function () {
+    var R = window.Reflejar;
+    if (!R || !('IntersectionObserver' in window)) {
+      h.classList.add('ver', 'pasa'); sec.querySelectorAll('.item').forEach(function (x) { x.classList.add('ver'); });
+      return;
+    }
+    R.mirar('#proyectos h2', '45%', function () { h.classList.add('pasa'); }, 0, function () {}, 1);
+    R.mirar('#proyectos .item', '12%', null, 0, null, .12);
+  });
 })();

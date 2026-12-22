@@ -1,21 +1,27 @@
 // institucional.html: "cambiar" que cambia, verbos que se encienden y números de los valores
 // (portado de demo-nosotros-v7.html, mismos tiempos). Usa mirar() y los símbolos de js/secciones.js.
-// Nada queda en bucle: "cambiar" da cuatro vueltas al cargar y los verbos se encienden una vez;
-// los dos se repiten al pasar el mouse. Sin JavaScript el texto ya está completo y quieto.
+// Nada queda en bucle: "cambiar" da cuatro vueltas al cargar y los verbos se encienden al llegar;
+// los dos se repiten al pasar el mouse. Al regresar (ver mirar() en js/secciones.js), los números
+// de los valores y los verbos repiten su versión corta; "cambiar" y las líneas de la misión no.
+// Sin JavaScript el texto ya está completo y quieto.
 (function () {
   var R = window.Reflejar, D = document;
   if (!R) { D.querySelectorAll('#nos .mis li, #nos .vals li').forEach(function (x) { x.classList.add('ver'); }); return; }
   var q = R.quieto, az = R.simbolo;
 
   R.mirar('#nos .mis li', '8%', null, 90);
-  R.mirar('#nos .vals li', '8%', function (x) {
-    if (q) return;
-    var m = x.querySelector('.num'), k = 4;
-    setTimeout(function v() {
-      if (k--) { m.classList.add('S'); m.textContent = az(); setTimeout(v, 95); }
+  // Números de los valores: símbolos que se convierten en el número (k vueltas)
+  function numero(x, k, luego) {
+    var m = x.querySelector('.num');
+    luego(function v() {
+      if (k--) { m.classList.add('S'); m.textContent = az(); luego(v, 95); }
       else { m.classList.remove('S'); m.textContent = m.dataset.n; }
     }, 60);
-  }, 90);
+    return function () { m.classList.remove('S'); m.textContent = m.dataset.n; };
+  }
+  R.mirar('#nos .vals li', '8%', function (x) { if (!q) numero(x, 4, setTimeout); }, 90, function (x, s, r) {
+    return numero(x, 2, r.luego);
+  });
 
   // Verbos: la luz los recorre una sola vez, letra por letra
   function encender(b, on) {
@@ -70,15 +76,17 @@
     if (q) return;
     setTimeout(cambiar, 900);
     cam.addEventListener('pointerenter', cambiar);
-    var o = new IntersectionObserver(function (es) {
-      if (!es[0].isIntersecting) return;
-      o.disconnect();
+    // Verbos: la luz los recorre al llegar; al regresar, la misma pasada más corta (60 %)
+    function pasada(paso, luego) {
       vs.forEach(function (b, i) {
-        setTimeout(function () { encender(b, true); }, 400 + i * 480);
-        setTimeout(function () { encender(b, false); }, 400 + i * 480 + 620);
+        luego(function () { encender(b, true); }, 400 * paso + i * 480 * paso);
+        luego(function () { encender(b, false); }, 400 * paso + i * 480 * paso + 620 * paso);
       });
-    }, { rootMargin: '0px 0px -15% 0px', threshold: .5 });
-    o.observe(D.querySelector('#nos .verbos'));
+      return function () { vs.forEach(function (b) { encender(b, false); }); };
+    }
+    R.mirar('#nos .verbos', '15%', function () { pasada(1, setTimeout); }, 0, function (x, s, r) {
+      return pasada(.6, r.luego);
+    }, .5);
     vs.forEach(function (b) {
       b.parentNode.addEventListener('pointerenter', function () { encender(b, true); });
       b.parentNode.addEventListener('pointerleave', function () { encender(b, false); });

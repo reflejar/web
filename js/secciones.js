@@ -1,5 +1,9 @@
 // Secciones: entradas de títulos y de "Qué hacemos" (portado de demo-etapa2-final.html, mismos tiempos).
-// Todo ocurre una sola vez. Sin JavaScript el contenido ya está visible: estas clases solo animan.
+// La primera vez que se baja, cada entrada ocurre como siempre. Cuando un elemento sale POR COMPLETO
+// de la pantalla queda listo para una versión corta "de regreso" (.regreso), que solo repite la luz
+// o los símbolos sobre el contenido ya visible: .ver nunca se saca. No se repite antes de 1,2 s ni
+// con lo que pasa de largo (tiene que quedar en pantalla 120 ms). Con movimiento reducido no se
+// repite nada. Sin JavaScript el contenido ya está visible: estas clases solo animan.
 (function () {
   var quieto = matchMedia('(prefers-reduced-motion: reduce)').matches,
       SIM = '*#&/+=?%{}[]';
@@ -7,44 +11,100 @@
     document.querySelectorAll('.tit, #que-hacemos .intro, #nos .intro, #que-hacemos .serv').forEach(function (x) { x.classList.add('ver', 'pasa'); });
     return;
   }
+  function simbolo() { return SIM[Math.random() * SIM.length | 0]; }
 
-  // Símbolos que se convierten en el ícono, como las letras del hero
-  function icono(el, i) {
-    if (quieto) return;
-    var c = el.querySelector('.ico'), m = c.querySelector('.sim'), k = 5;
-    setTimeout(function v() {
-      if (k--) { c.classList.add('S'); m.textContent = SIM[Math.random() * SIM.length | 0]; setTimeout(v, 95); }
-      else c.classList.remove('S');
-    }, i * 110 + 80);
+  // Dirección del scroll: .sube invierte el sentido de la luz al volver
+  var yAnt = scrollY, sube = false;
+  addEventListener('scroll', function () { var y = scrollY; if (y !== yAnt) { sube = y < yAnt; yAnt = y; } }, { passive: true });
+
+  // Un elemento que salió por completo de la pantalla queda listo para el regreso
+  function limpiar(r) {
+    clearTimeout(r.espera);
+    r.timers.forEach(clearTimeout); r.timers = [];
+    if (r.fin) { r.fin(); r.fin = null; }
+    if (r.x.classList.contains('regreso')) r.x.classList.replace('regreso', 'volvio');
+    r.x.classList.remove('sube');
+  }
+  var fuera = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      var r = e.target._r;
+      if (!e.isIntersecting && r && r.vio) { r.listo = true; limpiar(r); }
+    });
+  }, { threshold: 0 });
+
+  function regresar(r) {
+    var ahora = performance.now();
+    if (!r.listo || ahora - r.ult < 1200) return;
+    r.listo = false; r.ult = ahora;
+    limpiar(r);
+    var x = r.x;
+    x.classList.remove('volvio');
+    x.classList.toggle('sube', sube);
+    void x.offsetWidth;
+    x.classList.add('regreso');
+    // r.luego(fn, ms): un timer que se limpia si el elemento sale o el regreso se repite
+    r.fin = r.vuelta(x, sube, r) || null;
+    r.timers.push(setTimeout(function () { x.classList.replace('regreso', 'volvio'); x.classList.remove('sube'); }, 800));
   }
 
   // escalon (opcional): demora entre los que entran juntos, en ms
-  function mirar(sel, margen, f, escalon) {
+  // vuelta (opcional): versión corta al regresar; puede devolver una función que la deja quieta
+  // umbral (opcional): fracción visible para contar como adentro (.3 si no se da)
+  function mirar(sel, margen, f, escalon, vuelta, umbral) {
     var o = new IntersectionObserver(function (es) {
       var k = 0;
       es.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        o.unobserve(e.target);
-        var x = e.target, ms = quieto ? 0 : (escalon || 0) * k++;
-        function ya() { x.classList.add('ver'); if (f) f(x); }
-        if (ms) setTimeout(ya, ms); else ya();
+        var x = e.target, r = x._r;
+        if (!e.isIntersecting) { r.dentro = false; clearTimeout(r.espera); return; }
+        r.dentro = true;
+        if (!r.vio) {
+          r.vio = true; r.ult = performance.now();
+          var ms = quieto ? 0 : (escalon || 0) * k++;
+          var ya = function () { x.classList.add('ver'); if (f) f(x); };
+          if (ms) setTimeout(ya, ms); else ya();
+          return;
+        }
+        if (!r.vuelta || quieto || !r.listo) return;
+        clearTimeout(r.espera);
+        r.espera = setTimeout(function () { if (r.dentro) regresar(r); }, 120);
       });
-    }, { rootMargin: '0px 0px -' + margen + ' 0px', threshold: .3 });
-    document.querySelectorAll(sel).forEach(function (x) { o.observe(x); });
+    }, { rootMargin: '0px 0px -' + margen + ' 0px', threshold: umbral == null ? .3 : umbral });
+    document.querySelectorAll(sel).forEach(function (x) {
+      var r = x._r = { x: x, vio: false, listo: false, dentro: false, ult: 0, timers: [], vuelta: vuelta };
+      r.luego = function (fn, ms) { r.timers.push(setTimeout(fn, ms)); };
+      o.observe(x);
+      if (vuelta && !quieto) fuera.observe(x);
+    });
   }
 
-  // Títulos: el haz compartido se activa con .pasa
-  mirar('.tit', '22%', function (x) { x.classList.add('pasa'); });
-  mirar('#que-hacemos .intro', '15%');
-  mirar('#nos .intro', '12%');
+  // Símbolos que se convierten en el ícono, como las letras del hero (k vueltas)
+  function icono(el, i, k, luego) {
+    if (quieto) return;
+    var c = el.querySelector('.ico'), m = c.querySelector('.sim');
+    (luego || setTimeout)(function v() {
+      if (k--) { c.classList.add('S'); m.textContent = simbolo(); (luego || setTimeout)(v, 95); }
+      else c.classList.remove('S');
+    }, i);
+  }
+
+  // Títulos: el haz compartido se activa con .pasa; al regresar lo repite .regreso (CSS)
+  function nada() {}
+  mirar('.tit', '22%', function (x) { x.classList.add('pasa'); }, 0, nada);
+  // Resaltados: la luz vuelve a marcar la frase (CSS, con --mw = ancho de cada resaltado)
+  function marcas(x) { x.querySelectorAll('mark').forEach(function (m) { m.style.setProperty('--mw', m.offsetWidth + 'px'); }); }
+  mirar('#que-hacemos .intro', '15%', null, 0, marcas);
+  mirar('#nos .intro', '12%', null, 0, marcas);
   mirar('#que-hacemos .serv', '12%', function (x) {
     var n = innerWidth > 991 ? +x.style.getPropertyValue('--n') : 0;
     if (innerWidth <= 991) x.style.setProperty('--n', 0);
-    icono(x, n);
+    icono(x, n * 110 + 80, 5);
+  }, 0, function (x, s, r) {
+    icono(x, 0, 3, r.luego);
+    return function () { x.querySelector('.ico').classList.remove('S'); };
   });
 
-  // Para js/nosotros.js
-  window.Reflejar = { mirar: mirar, simbolo: function () { return SIM[Math.random() * SIM.length | 0]; }, quieto: quieto };
+  // Para js/nosotros.js y js/proyectos.js
+  window.Reflejar = { mirar: mirar, simbolo: simbolo, quieto: quieto };
 })();
 
 // Menú: marca la sección visible (aria-current) y cierra el menú desplegado al elegir

@@ -482,6 +482,14 @@ html:not(.js) #proyectos .grupo { max-height: none !important; }
 .pasa > .haz::before { animation: haz-pasa .8s cubic-bezier(.45,0,.25,1) both; animation-delay: var(--t, 0ms); }
 @keyframes haz-pasa { to { transform: translateX(164%); } }
 @media (prefers-reduced-motion: reduce) { .haz { display: none; } }
+/* Regreso (js/secciones.js): el contenido ya está visible; solo vuelve a pasar la luz, en el 60 %
+   del tiempo y, si se sube, en sentido contrario. .volvio deja quieto el haz de la entrada. */
+.volvio > .haz::before { animation: none; }
+.regreso > .haz { opacity: 1; }
+.regreso > .haz::before { animation: haz-vuelve .48s cubic-bezier(.45,0,.25,1) both; }
+.regreso.sube > .haz::before { animation-name: haz-sube; }
+@keyframes haz-vuelve { from { transform: translateX(-102%); } to { transform: translateX(164%); } }
+@keyframes haz-sube { from { transform: translateX(164%); } to { transform: translateX(-102%); } }
 
 /* ===== Títulos de sección (demo-etapa2-final.html): la luz pasa y deja el texto ===== */
 .tit { position: relative; width: fit-content; max-width: 100%; }
@@ -507,6 +515,12 @@ html:not(.js) #proyectos .grupo { max-height: none !important; }
 .js :is(#que-hacemos, #nos) mark { background-size: 0 1.22em; }
 .js :is(#que-hacemos, #nos) .ver mark { animation: qh-marca .8s cubic-bezier(.45,0,.25,1) .55s both; }
 @keyframes qh-marca { from { background-size: 0 1.22em; } to { background-size: 100% 1.22em; } }
+/* Regreso: la luz vuelve a marcar la frase desde el costado (--mw = ancho, lo pone el JS) */
+.js :is(#que-hacemos, #nos) .ver:is(.regreso, .volvio) mark { background-size: 100% 1.22em; animation: none; }
+.js :is(#que-hacemos, #nos) .ver.regreso mark { animation: qh-vuelve .48s cubic-bezier(.45,0,.25,1) both; }
+.js :is(#que-hacemos, #nos) .ver.regreso.sube mark { animation-name: qh-vuelve-sube; }
+@keyframes qh-vuelve { from { background-position: calc(var(--mw, 20em) * -1) 55%; } to { background-position: 0 55%; } }
+@keyframes qh-vuelve-sube { from { background-position: var(--mw, 20em) 55%; } to { background-position: 0 55%; } }
 /* Servicios */
 #que-hacemos .lista { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 clamp(20px, 2.4vw, 36px); }
 #que-hacemos .serv { position: relative; padding-top: 26px; }

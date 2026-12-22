@@ -1,3 +1,7 @@
+/* Un solo margen lateral para todo el sitio: el contenido no pasa de 1320px de ancho
+   y respeta los bordes seguros. Los fondos siguen de borde a borde. */
+:root { --margen: max(clamp(16px, 5vw, 76px), (100vw - 1320px) / 2, env(safe-area-inset-left), env(safe-area-inset-right)); }
+
 #hero {
     display: flex;
     align-items: center;
@@ -244,16 +248,18 @@
 }
 /* ===== Hero en celular y tablet (menos de 992px), según la demo final a 390px =====
    Isotipo arriba, texto anclado abajo. --s agranda isotipo y trama entre 576 y 991px en la
-   misma proporción en que crece el título (que sale del ancho con cqi); --px es el margen del texto. */
+   misma proporción en que crece el título (que sale del ancho con cqi). */
 @media (max-width: 991.98px) {
-    #hero { --s: 1; --px: 14px; align-items: stretch; }
+    #hero { --s: 1; align-items: stretch; }
     #hero.min-vh-100 { height: 100svh; min-height: 560px !important; max-height: 860px; }
     #hero .container { max-width: none; padding: 59px 0 76px; }
     #hero .container > .row { flex: 1 1 auto; flex-direction: column; flex-wrap: nowrap; margin: 0; }
     #hero .container > .row > * { padding: 0; }
     /* La zona del isotipo ocupa lo que deja el texto, de borde a borde de la pantalla */
     #hero .col-lg-2 { flex: 1 1 auto; position: relative; min-height: calc(190px * var(--s)); margin-bottom: 14px; }
-    #hero .col-lg-10.align-self-center { flex: none; align-self: stretch !important; padding: 0 max(var(--px), env(safe-area-inset-right)) 0 max(var(--px), env(safe-area-inset-left)); }
+    #hero .col-lg-10.align-self-center { flex: none; align-self: stretch !important; padding: 0 0 0 var(--margen); }
+    /* El ancho de la columna del título es el de antes: así su tamaño no cambia */
+    #hero .hero-titular { width: calc(100vw - 28px); }
     /* Isotipo: 176px de alto; el borde izquierdo de la barra a 89px del borde de la pantalla */
     #hero .hero-iso { --w: calc(147.25px * var(--s)); position: absolute; inset: 0; height: auto; margin: 0; }
     #hero .hero-iso .base { left: calc(89px * var(--s) - var(--w) * 28.74 / 105); top: calc(54% - var(--w) * 62.75 / 105); }
@@ -273,11 +279,13 @@
 @keyframes hero-linea-v-cel { from { clip-path: inset(54% 0 46% 0); } to { clip-path: inset(0); } }
 /* Entre 576 y 991px la demo queda chica: todo crece en proporción y el alto no se limita */
 @media (min-width: 576px) and (max-width: 991.98px) {
-    #hero { --px: calc((100vw - 540px) / 2 + 14px); --s: 1.42; }
+    #hero { --s: 1.42; }
+    #hero .hero-titular { width: 512px; }
     #hero.min-vh-100 { height: auto; max-height: none; min-height: max(100svh, 560px) !important; }
 }
 @media (min-width: 768px) and (max-width: 991.98px) {
-    #hero { --px: calc((100vw - 720px) / 2 + 14px); --s: 1.91; }
+    #hero { --s: 1.91; }
+    #hero .hero-titular { width: 692px; }
 }
 
 /* ===== Equipo: los nombres se achican solo donde no entran ===== */
@@ -295,7 +303,7 @@
 /* ===== Proyectos y productos (portado de demo-proyectos-final-v4.html) =====
    Todo limitado a #proyectos. ".js" lo pone un script en el <head>:
    sin JavaScript se ve todo el contenido y el filtro no aparece. */
-#proyectos { --luz: #CFFF92; --osc: #232323; background: #C3B7FF; color: var(--osc); font-family: Lora, serif; padding: 64px max(clamp(16px, 5vw, 76px), env(safe-area-inset-right)) 72px max(clamp(16px, 5vw, 76px), env(safe-area-inset-left)); overflow: clip; }
+#proyectos { --luz: #CFFF92; --osc: #232323; background: #C3B7FF; color: var(--osc); font-family: Lora, serif; padding: 64px var(--margen) 72px; overflow: clip; }
 #proyectos h2 { margin: 0 0 34px; font: 500 clamp(2rem, 4.6vw, 3.6rem)/1.1 Lora, serif; color: var(--osc); position: relative; width: fit-content; max-width: 100%; }
 #proyectos h2 b { font: 900 .95em/1 "Titillium Web", sans-serif; text-transform: uppercase; letter-spacing: -.01em; }
 #proyectos h2 i { font-weight: 500; }
@@ -405,12 +413,12 @@ html:not(.js) #proyectos .grupo { max-height: none !important; }
 }
 /* Celular: carrusel por grupo */
 @media (max-width: 767.98px) {
-    #proyectos { padding: 52px 16px 40px; }
+    #proyectos { padding: 52px var(--margen) 40px; }
     #proyectos h2 { font-size: 2.05rem; margin-bottom: 22px; }
     #proyectos .cuerpo { display: block; }
     #proyectos .filtro { margin-bottom: 22px; }
     #proyectos .filtro p:first-child { display: none; }
-    #proyectos .filtro ul { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px; padding: 0 16px; gap: 4px; scrollbar-width: none; -webkit-mask: linear-gradient(90deg, #000 88%, transparent); mask: linear-gradient(90deg, #000 88%, transparent); }
+    #proyectos .filtro ul { flex-wrap: nowrap; overflow-x: auto; margin: 0 calc(-1 * var(--margen)); padding: 0 var(--margen); gap: 4px; scrollbar-width: none; -webkit-mask: linear-gradient(90deg, #000 88%, transparent); mask: linear-gradient(90deg, #000 88%, transparent); }
     #proyectos .filtro ul::-webkit-scrollbar { display: none; }
     #proyectos .filtro li { flex: none; }
     #proyectos .todos { display: block; }
@@ -420,10 +428,10 @@ html:not(.js) #proyectos .grupo { max-height: none !important; }
     #proyectos .grupo h3 { font-size: 0; margin: 0 0 8px; }
     #proyectos .grupo h3 b { font-size: 17px; }
     #proyectos .grupo + .grupo { margin-top: 26px; }
-    #proyectos .grilla, #proyectos .g-prod .grilla { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 16px; gap: 12px; margin: 0 -16px; padding: 9px 16px; scrollbar-width: none; }
+    #proyectos .grilla, #proyectos .g-prod .grilla { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: var(--margen); gap: 12px; margin: 0 calc(-1 * var(--margen)); padding: 9px var(--margen); scrollbar-width: none; }
     #proyectos .grilla::-webkit-scrollbar { display: none; }
     #proyectos .item { flex: 0 0 62%; scroll-snap-align: start; }
-    #proyectos .item .tarjeta { min-width: calc((100vw - 32px) * .62); }
+    #proyectos .item .tarjeta { min-width: calc((100vw - 2 * var(--margen)) * .62); }
     #proyectos .item .pie { white-space: nowrap; min-height: 44px; }
     #proyectos .pie u:not(.on) { display: none; }
     #proyectos .panel { font-size: 16px; padding: 16px; }
@@ -431,7 +439,7 @@ html:not(.js) #proyectos .grupo { max-height: none !important; }
     #proyectos .item { transition: flex-basis .45s cubic-bezier(.16,1,.3,1), margin .45s cubic-bezier(.16,1,.3,1), opacity .25s, visibility .45s; }
     #proyectos.filtrando .item:not(.si):not(.fija) { flex-basis: 0; margin-right: -12px; opacity: 0 !important; visibility: hidden; overflow: hidden; }
     /* Alto de una fila: tarjeta 560/720 + nombre + señal; para animar el cierre del grupo */
-    #proyectos { --fila: calc((100vw - 32px) * .62 * 720 / 560 + 110px); }
+    #proyectos { --fila: calc((100vw - 2 * var(--margen)) * .62 * 720 / 560 + 110px); }
     #proyectos .grupo { max-height: var(--fila); transition: max-height .5s cubic-bezier(.16,1,.3,1), margin .5s cubic-bezier(.16,1,.3,1), opacity .25s, visibility .5s; }
     #proyectos .grupo.vacio { max-height: 0; margin-top: 0 !important; opacity: 0; visibility: hidden; overflow: hidden; }
     /* Productos: la invitación queda en una fila propia, debajo */
@@ -440,7 +448,7 @@ html:not(.js) #proyectos .grupo { max-height: none !important; }
     #proyectos .g-prod .grilla, #proyectos .g-prod h3 { max-height: var(--fila); transition: max-height .5s cubic-bezier(.16,1,.3,1), padding .5s, margin .5s, opacity .25s, visibility .5s; }
     #proyectos .g-prod.vacio { max-height: none; opacity: 1; visibility: visible; overflow: visible; }
     #proyectos .g-prod.vacio .grilla, #proyectos .g-prod.vacio h3, #proyectos .g-prod.vacio .avance { max-height: 0; padding-top: 0; padding-bottom: 0; margin-top: 0; margin-bottom: 0; opacity: 0; visibility: hidden; overflow: hidden; }
-    #proyectos .item.fija { margin-top: 20px; width: calc((100vw - 32px) * .62); }
+    #proyectos .item.fija { margin-top: 20px; width: calc((100vw - 2 * var(--margen)) * .62); }
     #proyectos .cta { padding: 16px; font-size: 19px; }
     /* Señal de deslizamiento: la muestra js/proyectos.js cuando la fila no entra */
     #proyectos .avance { position: relative; height: 2px; margin-top: 10px; background: rgba(35, 35, 35, .25); overflow: hidden; }
@@ -473,7 +481,7 @@ html:not(.js) #proyectos .grupo { max-height: none !important; }
 @media (prefers-reduced-motion: reduce) { .js .tit .txt { clip-path: none; animation: none !important; } }
 
 /* ===== Qué hacemos ===== */
-#que-hacemos { --luz: #CFFF92; --osc: #232323; background: #F5F5F5; color: var(--osc); padding: 88px clamp(16px, 5vw, 76px) 96px; font-family: Lora, serif; overflow: clip; }
+#que-hacemos { --luz: #CFFF92; --osc: #232323; background: #F5F5F5; color: var(--osc); padding: 88px var(--margen) 96px; font-family: Lora, serif; overflow: clip; }
 #que-hacemos h2, #que-hacemos h3 { margin: 0; font-family: Lora, serif; font-weight: 500; font-style: italic; line-height: 1.06; color: var(--osc); }
 #que-hacemos h2 { font-size: clamp(2.3rem, 5.2vw, 4.2rem); }
 #que-hacemos h3 { font-size: clamp(1.7rem, 2.9vw, 2.4rem); margin: 76px 0 30px; }
@@ -517,7 +525,7 @@ html:not(.js) #proyectos .grupo { max-height: none !important; }
     #que-hacemos .lista { grid-template-columns: 1fr 1fr; gap: 40px 28px; }
 }
 @media (max-width: 767.98px) {
-    #que-hacemos { padding: 60px 16px 64px; }
+    #que-hacemos { padding: 60px var(--margen) 64px; }
     #que-hacemos .arriba { grid-template-columns: 1fr; gap: 22px; }
     #que-hacemos h3 { margin: 52px 0 20px; }
     #que-hacemos .lista { grid-template-columns: 1fr; gap: 0; }
@@ -612,7 +620,8 @@ footer .logotipo { display: inline-block; width: 150px; height: auto; margin: 8p
 @media (orientation: landscape) and (max-height: 500px) and (max-width: 991px) {
     /* min-vh-100 de Bootstrap trae !important: hace falta para ganarle */
     #hero.min-vh-100 { height: 100svh; min-height: 300px !important; max-height: none; }
-    #hero .container { padding: 59px max(28px, env(safe-area-inset-right)) 0 max(28px, env(safe-area-inset-left)); }
+    #hero .container { padding: 59px max(28px, env(safe-area-inset-right)) 0 var(--margen); }
+    #hero .hero-titular { width: auto; }
     #hero .container > .row { flex-direction: row; align-items: center; justify-content: space-between; gap: 24px; }
     #hero .hero-trama-cel { width: 112px; }
     /* align-self-center y order-first de Bootstrap también traen !important */
@@ -628,11 +637,20 @@ footer .logotipo { display: inline-block; width: 150px; height: auto; margin: 8p
 }
 
 /* Bordes seguros (viewport-fit=cover): sin muesca, env() vale 0 y nada cambia */
-.container { padding-left: max(calc(var(--bs-gutter-x) * .5), env(safe-area-inset-left)); padding-right: max(calc(var(--bs-gutter-x) * .5), env(safe-area-inset-right)); }
-#que-hacemos { padding-left: max(clamp(16px, 5vw, 76px), env(safe-area-inset-left)); padding-right: max(clamp(16px, 5vw, 76px), env(safe-area-inset-right)); }
-@media (max-width: 767.98px) {
-    #que-hacemos { padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
+/* Contenedores de Bootstrap: el margen único en lugar de su ancho máximo y su padding.
+   .row resta y .col suma el mismo medio gutter, así que el contenido arranca en el margen. */
+.container { max-width: none; padding-left: var(--margen); padding-right: var(--margen); }
+/* Hero en computadora: solo el texto se alinea con el margen; el isotipo queda donde estaba
+   (borde derecho del contenedor de Bootstrap) y el título no crece ni lo toca */
+@media (min-width: 992px) {
+    #hero .container { padding-right: calc((100% - 960px) / 2 + 12px); }
+    #mainNav .navbar-collapse { justify-content: flex-end; }
 }
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    #hero h1 { font-size: clamp(2rem, min(776px / 9.2, 100cqi / 9.2), 6rem); }
+}
+@media (min-width: 1200px) { #hero .container { padding-right: calc((100% - 1140px) / 2 + 12px); } }
+@media (min-width: 1400px) { #hero .container { padding-right: calc((100% - 1320px) / 2 + 12px); } }
 
 /* ===== Proyectos y productos con el celular acostado ===== */
 @media (orientation: landscape) and (max-height: 500px) and (max-width: 991px) {
@@ -676,7 +694,7 @@ footer .logotipo { display: inline-block; width: 150px; height: auto; margin: 8p
    Todo limitado a #nos. Reutiliza .tit y .haz (títulos), el resaltado de mark y las
    animaciones qh-linea y qh-entra; las entradas las pone js/secciones.js con .ver */
 #nos { --luz: #CFFF92; }
-#nos .sec { padding: 84px max(clamp(16px, 5vw, 76px), env(safe-area-inset-right)) 84px max(clamp(16px, 5vw, 76px), env(safe-area-inset-left)); font-family: Lora, serif; overflow: clip; color: #232323; }
+#nos .sec { padding: 84px var(--margen); font-family: Lora, serif; overflow: clip; color: #232323; }
 #nos .tit { color: inherit; margin: 0 0 30px; }
 #nos .cla { background: #F5F5F5; }
 #nos .dos { display: grid; grid-template-columns: 5fr 7fr; gap: 40px; align-items: start; }
@@ -762,7 +780,7 @@ footer .logotipo { display: inline-block; width: 150px; height: auto; margin: 8p
     #nos .vals li, #nos .vals li:nth-child(n) { top: 0; display: grid; grid-template-columns: 62px 1fr; align-items: center; gap: 14px; padding: 12px 0; border-top: 2px solid #232323; }
     #nos .num, #nos .num.S { font-size: 2.3rem; width: 66px; height: 52px; margin: 0 0 0 -9px; }
     #nos #cierre { grid-template-columns: 1fr; padding: 0; }
-    #nos .sal, #nos .sal + .sal { margin: 0; padding: 30px max(clamp(16px, 5vw, 76px), env(safe-area-inset-left)); border-left: 0; }
+    #nos .sal, #nos .sal + .sal { margin: 0; padding: 30px var(--margen); border-left: 0; }
     #nos .sal + .sal { border-top: 2px solid #494F43; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -777,6 +795,6 @@ footer .logotipo { display: inline-block; width: 150px; height: auto; margin: 8p
     #nos #apertura { min-height: 100svh; padding-top: 75px; padding-bottom: 16px; }
     #apertura .preg { font-size: min(6.2vw, 13svh); }
     #nos #valores { padding-bottom: 56px; }
-    #nos #cierre { padding: 0; }
+    #nos #cierre { padding-top: 0; padding-bottom: 0; }
 }
 #nos .vb { white-space: pre; transform-origin: 0 50%; }

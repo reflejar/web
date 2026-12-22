@@ -689,11 +689,10 @@ footer .logotipo { display: inline-block; width: 150px; height: auto; margin: 8p
     #mainNav .navbar-collapse { max-height: calc(100svh - 59px); overflow-y: auto; overscroll-behavior: contain; }
     /* Menos espacio vertical: unos 56px por sección */
     #que-hacemos, #proyectos { padding-top: 56px; padding-bottom: 56px; }
-    :is(#equipo, #contacto) > .container.py-5 { padding-top: 56px !important; padding-bottom: 56px !important; }
+    #equipo > .container.py-5 { padding-top: 56px !important; padding-bottom: 56px !important; }
     #alianzas { padding: 56px 0; }
     #alianzas .logos { grid-template-columns: repeat(4, 1fr); gap: 26px 24px; }
     #equipo .tit-equipo { margin-top: 0 !important; }
-    #contacto .container > .row.mt-5 { margin-top: 32px !important; }
 }
 @media (orientation: landscape) and (max-height: 500px) and (min-width: 576px) and (max-width: 991px) {
     /* Equipo: en tres columnas la foto no entra; dos columnas con las seis personas seguidas,
@@ -826,4 +825,30 @@ footer .logotipo { display: inline-block; width: 150px; height: auto; margin: 8p
 }
 @media (prefers-reduced-motion: reduce) {
     #mainNav, #mainNav .navbar-brand, #mainNav .navbar-toggler { transition: none; }
+}
+
+/* ===== Contacto y pie: frase a la izquierda y botón a la derecha; logotipo y redes en una fila ===== */
+#contacto .co { border-top: 1px solid #F5F5F540; padding: 116px 0; display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+#contacto .co p { margin: 0; font-size: clamp(1.9rem, 3.6vw, 2.9rem); line-height: 1.15; text-wrap: balance; }
+#contacto .co .bt { flex: none; }
+#footer { padding-bottom: max(44px, env(safe-area-inset-bottom)); }
+#footer .pie { border-top: 1px solid #F5F5F540; padding-top: 44px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+#footer .logotipo { margin: 0; }
+#footer .rs { display: flex; list-style: none; margin: 0 -11px 0 0; padding: 0; }
+#footer .rs a { width: 44px; height: 44px; display: grid; place-items: center; color: #F5F5F5; }
+#footer .rs a:hover { color: #CFFF92; }
+#footer .rs a:focus-visible { outline: 2px solid #CFFF92; outline-offset: -4px; }
+#footer .rs svg { width: 21px; height: 21px; fill: currentColor; }
+@media (max-width: 767.98px) {
+    #contacto .co { flex-direction: column; align-items: stretch; padding: 56px 0; gap: 28px; }
+    #contacto .co .bt { display: flex; justify-content: center; }
+    #footer { padding-bottom: max(22px, env(safe-area-inset-bottom)); }
+    #footer .pie { padding-top: 22px; }
+    #footer .logotipo { width: 128px; }
+}
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 991px) {
+    #contacto .co { flex-direction: row; align-items: center; padding: 60px 0; }
+    #contacto .co .bt { display: inline-flex; }
+    #footer { padding-bottom: max(22px, env(safe-area-inset-bottom)); }
+    #footer .pie { padding-top: 22px; }
 }

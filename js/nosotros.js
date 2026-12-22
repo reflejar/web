@@ -1,4 +1,4 @@
-// nosotros.html: "cambiar" que cambia, verbos que se encienden y números de los valores
+// institucional.html: "cambiar" que cambia, verbos que se encienden y números de los valores
 // (portado de demo-nosotros-v7.html, mismos tiempos). Usa mirar() y los símbolos de js/secciones.js.
 // Nada queda en bucle: "cambiar" da cuatro vueltas al cargar y los verbos se encienden una vez;
 // los dos se repiten al pasar el mouse. Sin JavaScript el texto ya está completo y quieto.

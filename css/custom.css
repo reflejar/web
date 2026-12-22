@@ -499,6 +499,12 @@ html:not(.js) #proyectos .grupo { max-height: none !important; }
 @keyframes qh-entra { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 #que-hacemos .ico { width: 84px; height: 84px; position: relative; margin-bottom: 20px; margin-left: -8px; display: grid; place-items: center; color: var(--osc); background: linear-gradient(var(--osc), var(--osc)) 0 0/0 100% no-repeat; transition: background-size .4s cubic-bezier(.16,1,.3,1), color .2s .08s; }
 #que-hacemos .ico svg { width: 66px; height: 66px; fill: currentColor; }
+/* Desde 768px el recuadro se ajusta al ancho del dibujo: todos miden 66px de alto y apoyan en
+   la misma base; el dibujo empieza en la línea del texto */
+@media (min-width: 768px) {
+    #que-hacemos .ico { width: fit-content; padding: 0 9px; margin-left: -9px; }
+    #que-hacemos .ico svg { width: auto; height: 66px; }
+}
 #que-hacemos .serv:hover .ico, #que-hacemos .ico.S { background-size: 100% 100%; color: var(--luz); }
 #que-hacemos .ico.S { transition: none; }
 #que-hacemos .ico.S svg { visibility: hidden; }

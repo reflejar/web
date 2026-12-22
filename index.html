@@ -41,7 +41,8 @@
         <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
         <!-- Core theme CSS (includes Bootstrap)-->
         <link href="css/bootstrap.min.css" rel="stylesheet" />
-        <link href="css/custom.css?v=20261222" rel="stylesheet" />
+        <link href="css/custom.css?v=20261223" rel="stylesheet" />
+        <script>document.documentElement.classList.add("js")</script>
         <!-- Lora con itálica real y Titillium Black -->
         <!-- Precarga de fuentes del hero: evita que el título cambie de fuente al cargar -->
         <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -65,7 +66,7 @@
                 <div class="collapse navbar-collapse justify-content-center" id="navbarResponsive">
                     <ul class="navbar-nav">
                         <li class="nav-item mx-3"><a class="nav-link" href="#que-hacemos">Qué hacemos</a></li>
-                        <li class="nav-item mx-3"><a class="nav-link" href="#proyectos">Proyectos</a></li>
+                        <li class="nav-item mx-3"><a class="nav-link" href="#proyectos">Proyectos y productos</a></li>
                         <li class="nav-item mx-3"><a class="nav-link" href="#alianzas">Alianzas</a></li>
                         <li class="nav-item mx-3"><a class="nav-link" href="#equipo">Equipo</a></li>
                         <li class="nav-item mx-3"><a class="nav-link" href="nosotros.html">Institucional</a></li>
@@ -185,115 +186,119 @@
                         </div>
                     </div>
 
-                    <h2 class="text-font-lora text-center mt-5 mb-4">Ejes de trabajo</h2>
-                    <div class="row justify-content-center text-center">
-                        <div class="col-lg-12">
-                            <span class="badge rounded-pill text-dark my-2 px-3 py-3 fs-5" style="background-color: #CFFF92">Género</span>
-                            <span class="badge rounded-pill text-dark my-2 px-3 py-3 fs-5" style="background-color: #C3B7FF">Democracia</span>
-                            <span class="badge rounded-pill text-dark my-2 px-3 py-3 fs-5" style="background-color: #E3FDC2">Ambiente</span>
-                            <span class="badge rounded-pill text-dark my-2 px-3 py-3 fs-5" style="background-color: #F6F378">Datos abiertos</span>
-                            <span class="badge rounded-pill text-dark my-2 px-3 py-3 fs-5" style="background-color: #DB6D3C">Bienes públicos digitales</span>
-                            <span class="badge rounded-pill text-dark my-2 px-3 py-3 fs-5" style="background-color: #C3B7FF">Datos comunitarios</span>
-                        </div>
-                    </div>
-
                 </div>
             </section>
 
-            <section class="min-vh-50 bg-info text-dark proyectos" id="proyectos">
-                <div class="container py-5">
-                    <div class="row mt-5">
-                        <div class="col-lg-3">
-                            <h2 class="mt-5 text-font-lora">Proyectos</h2>
-                            <a class="btn btn-outline-dark" href="#contacto">Tengo un proyecto</a>
-                        </div>
-                        <div class="col-lg-9">
-
-                            <div class="row mt-5">
-
-                                <div class="col-12 col-md-6 col-lg-4 mt-3">
-                                    <div class="proyectos-item mx-auto">
-                                        <div class="proyectos-item-caption d-flex align-items-center h-100 w-100" style="background-color: #DB6D3C">
-                                            <div class="proyectos-item-caption-content text-center text-dark p-2">
-                                                <p class="text-font-lora">PIS :// “Pesticidas Introducidos Silenciosamente” es una iniciativa creada por Democracia en Red. Es una plataforma web que reúne cuatro herramientas para reducir el impacto de los agrotóxicos en nuestros cuerpos.</p>
-                                                <a class="btn btn-outline-dark mt-2" href="https://pis.org.ar" target="_blank">Ver proyecto</a>
-                                            </div>
-                                        </div>
-                                        <img src="assets/img/proyectos/pis.png" class="img-fluid" alt="Pesticidas introducidos silenciosamente">
-                                    </div>
+            <section id="proyectos">
+                <h2><span class="txt"><b>Proyectos</b> <i>y productos</i></span><span class="haz" aria-hidden="true"></span></h2>
+                <div class="cuerpo">
+                    <div class="filtro">
+                        <p id="filtro-titulo">Explorá por eje:</p>
+                        <ul aria-labelledby="filtro-titulo">
+                            <li class="todos"><button class="eje" type="button" aria-pressed="true" aria-label="Todos"><span aria-hidden="true">Todos</span></button></li>
+                            <li><button class="eje" type="button" aria-pressed="false" data-k="0" aria-label="Género"><span aria-hidden="true">Género</span></button></li>
+                            <li><button class="eje" type="button" aria-pressed="false" data-k="1" aria-label="Democracia"><span aria-hidden="true">Democracia</span></button></li>
+                            <li><button class="eje" type="button" aria-pressed="false" data-k="2" aria-label="Ambiente y salud"><span aria-hidden="true">Ambiente y salud</span></button></li>
+                            <li><button class="eje" type="button" aria-pressed="false" data-k="3" aria-label="Datos abiertos"><span aria-hidden="true">Datos abiertos</span></button></li>
+                            <li><button class="eje" type="button" aria-pressed="false" data-k="4" aria-label="Bienes públicos digitales"><span aria-hidden="true">Bienes públicos digitales</span></button></li>
+                            <li><button class="eje" type="button" aria-pressed="false" data-k="5" aria-label="Datos comunitarios"><span aria-hidden="true">Datos comunitarios</span></button></li>
+                        </ul>
+                        <p class="cuenta" role="status"></p>
+                    </div>
+                    <div>
+                        <div class="grupo">
+                            <h3><b>Proyectos</b> Lo que hacemos con y para otras organizaciones.</h3>
+                            <div class="grilla">
+                        <article class="item" data-e="2 1 5" style="--n:0">
+                            <div class="tarjeta">
+                                <img src="assets/img/proyectos/pis.png" alt="¿Qué hay de tóxico en todo esto?" width="560" height="720" loading="lazy">
+                                <span class="haz" aria-hidden="true"></span>
+                                <button type="button" class="abrir" aria-expanded="false" aria-controls="desc-pis"><span class="visually-hidden">PIS: ver descripción</span></button>
+                                <div class="panel" id="desc-pis">
+                                    <p>Cuatro herramientas para reducir el impacto de los agrotóxicos en nuestros cuerpos. Con Democracia en Red.</p>
+                                    <a class="ir" href="https://pis.org.ar" target="_blank" rel="noopener">Ver proyecto <span aria-hidden="true">→</span></a>
                                 </div>
-
-                                <div class="col-12 col-md-6 col-lg-4 mt-3">
-                                    <div class="proyectos-item mx-auto">
-                                        <div class="proyectos-item-caption d-flex align-items-center h-100 w-100" style="background-color: #CFFF92">
-                                            <div class="proyectos-item-caption-content text-center text-dark p-2">
-                                                <p class="text-font-lora">PYEPH :// Librería en Python, libre y de código abierto, que facilita el procesamiento de la Encuesta Permanente de Hogares (EPH) que publica INDEC. Un <b>bien público digital</b>.</p>
-                                                <a class="btn btn-outline-dark mt-2" href="https://linktr.ee/pyeph" target="_blank">Ver proyecto</a>
-                                            </div>
-                                        </div>
-                                        <img src="assets/img/proyectos/pyeph.png" class="img-fluid" alt="PyEPH">
-                                    </div>
-                                </div>
-
-                                <div class="col-12 col-md-6 col-lg-4 mt-3">
-                                    <div class="proyectos-item mx-auto">
-                                        <div class="proyectos-item-caption d-flex align-items-center h-100 w-100" style="background-color: #C3B7FF">
-                                            <div class="proyectos-item-caption-content text-center text-dark p-2">
-                                                <p class="text-font-lora">uMap :// Te permite crear mapas con capas de OpenStreetMap en un minuto e incrustarlos en tu sitio. Y es ¡de código abierto!</p>
-                                                <a class="btn btn-outline-dark mt-2" href="https://umap.mingaabierta.org/es/" target="_blank">Ver proyecto</a>
-                                            </div>
-                                        </div>
-                                        <img src="assets/img/proyectos/umap.png" class="img-fluid" alt="uMap - Pluriverso Creativo">
-                                    </div>
-                                </div>
-
-                                <div class="col-12 col-md-6 col-lg-4 mt-3">
-                                    <div class="proyectos-item mx-auto">
-                                        <div class="proyectos-item-caption d-flex align-items-center h-100 w-100" style="background-color: #F6F378">
-                                            <div class="proyectos-item-caption-content text-center text-dark p-2">
-                                                <p class="text-font-lora">MLF :// Herramienta de incidencia política que provee la información necesaria para exigir a los Estados de América Latina el cumplimiento de sus obligaciones internacionales para prevenir, sancionar y erradicar la violencia contra la mujer.</p>
-                                                <a class="btn btn-outline-dark mt-2" href="https://mlf.mundosur.org/" target="_blank">Ver proyecto</a>
-                                            </div>
-                                        </div>
-                                        <img src="assets/img/proyectos/mlf.png" class="img-fluid" alt="Mapa Latinoamericano de Feminicidios">
-                                    </div>
-                                </div>
-
-                                <div class="col-12 col-md-6 col-lg-4 mt-3">
-                                    <div class="proyectos-item mx-auto">
-                                        <div class="proyectos-item-caption d-flex align-items-center h-100 w-100" style="background-color: #E3FDC2">
-                                            <div class="proyectos-item-caption-content text-center text-dark p-2">
-                                                <p class="text-font-lora">SaludConVoz :// Plataforma web de código abierto y arquitectura escalable para responder el cuestionario Cerebral Palsy Quality of Life (CP QoL) adaptado a la realidad argentina.</p>
-                                            </div>
-                                        </div>
-                                        <img src="assets/img/proyectos/saludconvoz.png" class="img-fluid" alt="Salud con Voz">
-                                    </div>
-                                </div>
-
-                                <div class="col-12 col-md-6 col-lg-4 mt-3">
-                                    <div class="proyectos-item mx-auto">
-                                        <div class="proyectos-item-caption d-flex align-items-center h-100 w-100" style="background-color: #A69FC7">
-                                            <div class="proyectos-item-caption-content text-center text-dark p-2">
-                                                <p class="text-font-lora">Biomasa :// Sistema digital que estima la biomasa disponible en circuitos de pastoreo. Combina imágenes satelitales, modelos de regresión lineal y modelos estadísticos de crecimiento del pasto para ofrecer información confiable y actualizada.</p>
-                                            </div>
-                                        </div>
-                                        <img src="assets/img/proyectos/biomasa.png" class="img-fluid" alt="Aplicación de Biomasa">
-                                    </div>
-                                </div>
-
-                                <div class="col-12 col-md-6 col-lg-4 mt-3">
-                                    <div class="proyectos-item mx-auto">
-                                        <div class="proyectos-item-caption d-flex align-items-center h-100 w-100" style="background-color: #F5F5F5">
-                                            <div class="proyectos-item-caption-content text-center text-dark p-2">
-                                                <p class="text-font-lora">AdminOrg :// Solución administrativa y contable desarrollada por Reflejar para fortalecer a las organizaciones de la sociedad civil en Argentina. Gestiona fondos multimoneda, facturación AFIP, pagos y transferencias, con reportes claros y accesibles.</p>
-                                            </div>
-                                        </div>
-                                        <img src="assets/img/proyectos/adminorg.png" class="img-fluid" alt="AdminOrg">
-                                    </div>
-                                </div>
-
                             </div>
-
+                            <p class="pie"><span class="haz" aria-hidden="true"></span><b>PIS <span aria-hidden="true">://</span></b> <u data-k="2">Ambiente y salud</u> <u data-k="1">Democracia</u> <u data-k="5">Datos comunitarios</u></p>
+                        </article>
+                        <article class="item" data-e="0 1 5" style="--n:1">
+                            <div class="tarjeta">
+                                <img src="assets/img/proyectos/mlf.png" alt="Mapa Latinoamericano de Feminicidios" width="560" height="720" loading="lazy">
+                                <span class="haz" aria-hidden="true"></span>
+                                <button type="button" class="abrir" aria-expanded="false" aria-controls="desc-mlf"><span class="visually-hidden">MLF: ver descripción</span></button>
+                                <div class="panel" id="desc-mlf">
+                                    <p>Información para exigir a los Estados que prevengan y sancionen la violencia contra las mujeres.</p>
+                                    <a class="ir" href="https://mlf.mundosur.org/" target="_blank" rel="noopener">Ver proyecto <span aria-hidden="true">→</span></a>
+                                </div>
+                            </div>
+                            <p class="pie"><span class="haz" aria-hidden="true"></span><b>MLF <span aria-hidden="true">://</span></b> <u data-k="0">Género</u> <u data-k="1">Democracia</u> <u data-k="5">Datos comunitarios</u></p>
+                        </article>
+                        <article class="item" data-e="1 2" style="--n:2">
+                            <div class="tarjeta">
+                                <img src="assets/img/proyectos/saludconvoz.png" alt="Salud con voz" width="560" height="720" loading="lazy">
+                                <span class="haz" aria-hidden="true"></span>
+                                <button type="button" class="abrir" aria-expanded="false" aria-controls="desc-saludconvoz"><span class="visually-hidden">Salud con Voz: ver descripción</span></button>
+                                <div class="panel" id="desc-saludconvoz">
+                                    <p>Plataforma abierta para medir la calidad de vida con parálisis cerebral, adaptada a la Argentina.</p>
+                                </div>
+                            </div>
+                            <p class="pie"><span class="haz" aria-hidden="true"></span><b>Salud con Voz <span aria-hidden="true">://</span></b> <u data-k="1">Democracia</u> <u data-k="2">Ambiente y salud</u></p>
+                        </article>
+                        <article class="item" data-e="2" style="--n:3">
+                            <div class="tarjeta">
+                                <img src="assets/img/proyectos/biomasa.png" alt="Biomasa en cada potrero" width="560" height="720" loading="lazy">
+                                <span class="haz" aria-hidden="true"></span>
+                                <button type="button" class="abrir" aria-expanded="false" aria-controls="desc-biomasa"><span class="visually-hidden">Biomasa: ver descripción</span></button>
+                                <div class="panel" id="desc-biomasa">
+                                    <p>Estima el pasto disponible combinando imágenes satelitales y modelos estadísticos.</p>
+                                </div>
+                            </div>
+                            <p class="pie"><span class="haz" aria-hidden="true"></span><b>Biomasa <span aria-hidden="true">://</span></b> <u data-k="2">Ambiente y salud</u></p>
+                        </article>
+                            </div>
+                            <div class="avance" aria-hidden="true"><span></span></div>
+                        </div>
+                        <div class="grupo g-prod">
+                            <h3><b>Productos</b> Herramientas listas para usar.</h3>
+                            <div class="grilla">
+                        <article class="item" data-e="3 4" style="--n:0">
+                            <div class="tarjeta">
+                                <img src="assets/img/proyectos/pyeph.png" alt="¿Qué dicen de vos las encuestas?" width="560" height="720" loading="lazy">
+                                <span class="haz" aria-hidden="true"></span>
+                                <button type="button" class="abrir" aria-expanded="false" aria-controls="desc-pyeph"><span class="visually-hidden">PyEPH: ver descripción</span></button>
+                                <div class="panel" id="desc-pyeph">
+                                    <p>Librería libre en Python para procesar la Encuesta Permanente de Hogares del INDEC.</p>
+                                    <a class="ir" href="https://linktr.ee/pyeph" target="_blank" rel="noopener">Usar <span aria-hidden="true">→</span></a>
+                                </div>
+                            </div>
+                            <p class="pie"><span class="haz" aria-hidden="true"></span><b>PyEPH <span aria-hidden="true">://</span></b> <u data-k="3">Datos abiertos</u> <u data-k="4">Bienes públicos digitales</u></p>
+                        </article>
+                        <article class="item" data-e="5 3 4" style="--n:1">
+                            <div class="tarjeta">
+                                <img src="assets/img/proyectos/umap.png" alt="Mapas en un minuto" width="560" height="720" loading="lazy">
+                                <span class="haz" style="--h:#232323" aria-hidden="true"></span>
+                                <button type="button" class="abrir" aria-expanded="false" aria-controls="desc-umap"><span class="visually-hidden">uMap: ver descripción</span></button>
+                                <div class="panel" id="desc-umap">
+                                    <p>Creá mapas con OpenStreetMap y sumalos a tu sitio. Instancia desarrollada en conjunto con Pluriverso Creativo.</p>
+                                    <a class="ir" href="https://umap.mingaabierta.org/es/" target="_blank" rel="noopener">Usar <span aria-hidden="true">→</span></a>
+                                </div>
+                            </div>
+                            <p class="pie"><span class="haz" aria-hidden="true"></span><b>uMap <span aria-hidden="true">://</span></b> <u data-k="5">Datos comunitarios</u> <u data-k="3">Datos abiertos</u> <u data-k="4">Bienes públicos digitales</u></p>
+                        </article>
+                        <article class="item" data-e="1" style="--n:2">
+                            <div class="tarjeta">
+                                <img src="assets/img/proyectos/adminorg-amarillo.png" alt="Fondos, facturas y pagos" width="560" height="720" loading="lazy">
+                                <span class="haz" aria-hidden="true"></span>
+                                <button type="button" class="abrir" aria-expanded="false" aria-controls="desc-adminorg"><span class="visually-hidden">AdminOrg: ver descripción</span></button>
+                                <div class="panel" id="desc-adminorg">
+                                    <p>Administración y contabilidad para organizaciones: fondos multimoneda, facturación y reportes.</p>
+                                </div>
+                            </div>
+                            <p class="pie"><span class="haz" aria-hidden="true"></span><b>AdminOrg <span aria-hidden="true">://</span></b> <u data-k="1">Democracia</u></p>
+                        </article>
+                            </div>
+                            <div class="avance" aria-hidden="true"><span></span></div>
+                            <div class="item fija" style="--n:3"><a class="cta" href="#contacto"><span><span>¿Tenés un <b>proyecto</b>?</span> <span>¿Necesitás desarrollar un <b>producto</b>?</span> <i>Contanos.</i></span><svg viewBox="0 0 52 26" aria-hidden="true" focusable="false"><path d="M0 10h32c-6-3-9-6-9-10h9c1 6 6 9 14 9h6v8h-6c-8 0-13 3-14 9h-9c0-4 3-7 9-10H0z" fill="#232323"/></svg></a></div>
                         </div>
                     </div>
                 </div>
@@ -493,6 +498,7 @@
         </div>
 
         <script src="js/hero.js?v=20261221"></script>
+        <script src="js/proyectos.js?v=20261223"></script>
     </body>
     <script>
         // Equipo: orden aleatorio dentro de cada fila (3 arriba, 3 abajo)

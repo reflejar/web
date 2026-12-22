@@ -289,3 +289,170 @@
 #equipo .profile-image { transition: box-shadow .35s; }
 #equipo .card:hover .profile-image,
 #equipo .card:focus-within .profile-image { box-shadow: 0 0 0 4px #232323, 0 0 0 8px #CFFF92; }
+
+/* ===== Proyectos y productos (portado de demo-proyectos-final-v4.html) =====
+   Todo limitado a #proyectos. ".js" lo pone un script en el <head>:
+   sin JavaScript se ve todo el contenido y el filtro no aparece. */
+#proyectos { --luz: #CFFF92; --osc: #232323; background: #C3B7FF; color: var(--osc); font-family: Lora, serif; padding: 64px clamp(16px, 5vw, 76px) 72px; overflow: clip; }
+#proyectos h2 { margin: 0 0 34px; font: 500 clamp(2rem, 4.6vw, 3.6rem)/1.1 Lora, serif; color: var(--osc); position: relative; width: fit-content; max-width: 100%; }
+#proyectos h2 b { font: 900 .95em/1 "Titillium Web", sans-serif; text-transform: uppercase; letter-spacing: -.01em; }
+#proyectos h2 i { font-weight: 500; }
+#proyectos .cuerpo { display: grid; grid-template-columns: 210px 1fr; gap: clamp(24px, 3.4vw, 52px); }
+/* Haz de luz: el mismo bloque con dos ecos del hero */
+#proyectos .haz { position: absolute; inset: 0; pointer-events: none; overflow: hidden; opacity: 0; --h: var(--luz); }
+#proyectos .haz::before { content: ""; position: absolute; inset: 0; width: 62%; background: linear-gradient(90deg, var(--h) 0 5%, transparent 5% 13%, var(--h) 13% 25%, transparent 25% 34%, var(--h) 34% 100%); transform: translateX(-102%); }
+#proyectos .pasa > .haz { opacity: 1; }
+#proyectos .pasa > .haz::before { animation: pp-pasa .8s cubic-bezier(.45,0,.25,1) both; animation-delay: var(--t, 0ms); }
+@keyframes pp-pasa { to { transform: translateX(164%); } }
+/* Título: la luz pasa y deja el texto */
+.js #proyectos h2 .txt { clip-path: inset(-10% 100% -10% 0); }
+.js #proyectos h2.ver .txt { animation: pp-deja .8s cubic-bezier(.45,0,.25,1) .1s both; }
+@keyframes pp-deja { from { clip-path: inset(-10% 100% -10% 0); } to { clip-path: inset(-10% 0 -10% 0); } }
+#proyectos h2 .haz { inset: 0 -4% 0 -1%; }
+/* Filtro */
+#proyectos .filtro { position: sticky; top: 90px; align-self: start; }
+html:not(.js) #proyectos .filtro { display: none; }
+html:not(.js) #proyectos .cuerpo { grid-template-columns: 1fr; }
+/* Sin JavaScript la descripción va debajo de la imagen, siempre visible */
+html:not(.js) #proyectos .tarjeta { aspect-ratio: auto; overflow: visible; background: none; }
+html:not(.js) #proyectos .tarjeta img { position: static; height: auto; aspect-ratio: 560 / 720; border-radius: 8px; display: block; }
+html:not(.js) #proyectos .abrir { display: none; }
+html:not(.js) #proyectos .panel { position: static; margin-top: 8px; border-radius: 0 0 8px 8px; gap: 10px; }
+html:not(.js) #proyectos .grupo { max-height: none !important; }
+#proyectos .filtro p { margin: 0 0 12px; font-size: 16px; }
+#proyectos .filtro ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+#proyectos .eje { font: 400 18px/1.2 Lora, serif; color: var(--osc); background: none; border: 0; border-radius: 0; padding: 8px 10px; margin-left: -10px; min-height: 40px; cursor: pointer; text-align: left; position: relative; letter-spacing: normal; }
+#proyectos .eje::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 6px; height: 2px; background: currentColor; transform: scaleX(0); transform-origin: 0 50%; transition: transform .35s cubic-bezier(.2,.85,.25,1); }
+#proyectos .eje:hover::after { transform: scaleX(1); }
+#proyectos .eje[aria-pressed=true] { background: var(--osc); color: var(--luz); font: 900 17px/1.2 "Titillium Web", sans-serif; text-transform: uppercase; }
+#proyectos .eje[aria-pressed=true]::after { display: none; }
+#proyectos .eje .s { background: var(--osc); color: var(--luz); font: 900 17px/1.2 "Titillium Web", sans-serif; }
+#proyectos .eje .t { font: 900 17px/1.2 "Titillium Web", sans-serif; text-transform: uppercase; }
+/* El conteo queda solo para lectores de pantalla */
+#proyectos .cuenta { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0 !important; white-space: nowrap; }
+#proyectos .todos { display: none; }
+#proyectos :is(.eje, .abrir, .ir, .cta):focus-visible { outline: 3px solid var(--osc); outline-offset: 3px; }
+/* Grupos y tarjetas */
+#proyectos .grupo + .grupo { margin-top: 30px; }
+#proyectos .grupo h3 { margin: 0 0 12px; font: 400 16px/1.3 Lora, serif; color: var(--osc); display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+#proyectos .grupo h3 b { font: 900 20px/1 "Titillium Web", sans-serif; text-transform: uppercase; }
+#proyectos .grilla { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+#proyectos .item { transition: opacity .45s; min-width: 0; }
+.js #proyectos .item { opacity: 0; transform: translateY(30px); }
+.js #proyectos .item.ver { animation: pp-entra .7s cubic-bezier(.16,1,.3,1) both; animation-delay: calc(var(--n) * 70ms); }
+@keyframes pp-entra { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+/* Las imágenes reales ya traen su título y su "://": la tarjeta solo las muestra */
+#proyectos .tarjeta { position: relative; width: 100%; aspect-ratio: 560 / 720; border-radius: 8px; overflow: hidden; background: var(--osc); transition: box-shadow .3s, filter .45s; }
+#proyectos .tarjeta img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.16,1,.3,1); }
+#proyectos .abrir { position: absolute; inset: 0; width: 100%; border: 0; padding: 0; background: none; cursor: pointer; border-radius: 8px; }
+#proyectos .item.abierta img { transform: scale(1.04); }
+/* Descripción: sube un panel oscuro con borde de luz. Cerrado, no recibe foco */
+#proyectos .panel { position: absolute; inset: 0; z-index: 1; background: var(--osc); color: #F5F5F5; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; font: 400 15px/1.38 Lora, serif; border-top: 7px solid var(--luz); }
+#proyectos .panel p { margin: 0; }
+.js #proyectos .panel { transform: translateY(101%); visibility: hidden; transition: transform .5s cubic-bezier(.16,1,.3,1), visibility 0s .5s; }
+.js #proyectos .item.abierta .panel,
+.js #proyectos .item:has(:focus-visible) .panel { transform: none; visibility: visible; transition: transform .5s cubic-bezier(.16,1,.3,1), visibility 0s; }
+#proyectos .ir { align-self: flex-start; color: var(--luz); font: 900 15px/1 "Titillium Web", sans-serif; text-transform: uppercase; text-decoration: none; padding: 8px 10px; margin: 0 -10px -6px; background: linear-gradient(var(--luz), var(--luz)) 0 0/0 100% no-repeat; transition: background-size .35s cubic-bezier(.16,1,.3,1), color .2s; }
+#proyectos .ir:hover { background-size: 100% 100%; color: var(--osc); }
+#proyectos .pie { margin: 9px 0 0; font-size: 14px; line-height: 1.45; display: flex; flex-wrap: wrap; gap: 1px 12px; position: relative; color: var(--osc); }
+#proyectos .pie b { font: 900 16px/1.2 "Titillium Web", sans-serif; display: block; width: 100%; }
+#proyectos .pie b span { display: inline-block; transition: transform .35s cubic-bezier(.16,1,.3,1); }
+#proyectos .item.abierta .pie b span { transform: translateX(7px); }
+#proyectos .pie u { text-decoration: none; transition: background .3s, color .3s, box-shadow .3s; }
+#proyectos .pie u.on { background: var(--osc); color: var(--luz); box-shadow: 0 0 0 3px var(--osc); }
+#proyectos .pie .haz { display: none; }
+@media (hover: hover) {
+    #proyectos .item:hover img { transform: scale(1.04); }
+    .js #proyectos .item:hover .panel { transform: none; visibility: visible; transition: transform .5s cubic-bezier(.16,1,.3,1), visibility 0s; }
+    #proyectos .item:hover .pie b span { transform: translateX(7px); }
+}
+/* Filtro activo: se encienden las que coinciden, se atenúan las demás. La invitación, nunca */
+#proyectos.filtrando .item:not(.si):not(.fija) { opacity: .36 !important; }
+#proyectos.filtrando .item:not(.si):not(.fija) .tarjeta { filter: grayscale(1); }
+#proyectos.filtrando .item:is(.abierta, :has(:focus-visible)):not(.fija) { opacity: 1 !important; }
+#proyectos.filtrando .item:is(.abierta, :has(:focus-visible)) .tarjeta { filter: none !important; }
+@media (hover: hover) {
+    #proyectos.filtrando .item:hover:not(.fija) { opacity: 1 !important; }
+    #proyectos.filtrando .item:hover .tarjeta { filter: none !important; }
+}
+#proyectos.filtrando .item.si .tarjeta { box-shadow: 0 0 0 4px var(--osc), 0 0 0 9px var(--luz); }
+/* Invitación: del mismo tamaño que una tarjeta */
+#proyectos .cta { position: relative; display: flex; flex-direction: column; justify-content: space-between; width: 100%; aspect-ratio: 560 / 720; border: 2px dashed var(--osc); border-radius: 8px; padding: 16px; color: var(--osc); text-decoration: none; font: 400 clamp(15.5px, 1.42vw, 20px)/1.2 Lora, serif; background: linear-gradient(var(--luz), var(--luz)) 0 0/0 100% no-repeat; transition: background-size .5s cubic-bezier(.16,1,.3,1); }
+#proyectos .cta > span > span { display: block; margin-bottom: .5em; }
+#proyectos .cta b { font: 900 1.05em/1 "Titillium Web", sans-serif; text-transform: uppercase; }
+#proyectos .cta:hover { background-size: 100% 100%; }
+#proyectos .cta svg { width: 52px; transition: transform .4s cubic-bezier(.16,1,.3,1); }
+#proyectos .cta:hover svg { transform: translateX(12px); }
+/* La invitación está fuera de la fila: en computadora ocupa el octavo lugar */
+#proyectos .g-prod { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+#proyectos .g-prod h3 { grid-column: 1 / -1; margin: 0 0 -4px; }
+#proyectos .g-prod .grilla { display: contents; }
+#proyectos .avance { display: none; }
+@media (max-width: 1199.98px) {
+    #proyectos .panel { font-size: 14px; line-height: 1.3; padding: 11px; }
+    #proyectos .cuerpo { grid-template-columns: 180px 1fr; }
+}
+@media (max-width: 991.98px) {
+    #proyectos .cuerpo { grid-template-columns: 1fr; }
+    #proyectos .filtro { position: static; }
+    #proyectos .filtro ul { flex-direction: row; flex-wrap: wrap; gap: 2px 8px; margin-left: -8px; }
+    #proyectos .eje { margin: 0; padding: 8px; }
+    #proyectos .grilla, #proyectos .g-prod { grid-template-columns: repeat(2, 1fr); gap: 18px 14px; }
+    #proyectos .cta { font-size: 20px; }
+}
+@media (max-width: 640px) {
+    #proyectos .panel { font-size: 14px; line-height: 1.32; padding: 12px; }
+    #proyectos .cta { font-size: 19px; }
+    #proyectos .pie { font-size: 13.5px; }
+}
+/* Celular: carrusel por grupo */
+@media (max-width: 767.98px) {
+    #proyectos { padding: 52px 16px 40px; }
+    #proyectos h2 { font-size: 2.05rem; margin-bottom: 22px; }
+    #proyectos .cuerpo { display: block; }
+    #proyectos .filtro { margin-bottom: 22px; }
+    #proyectos .filtro p:first-child { display: none; }
+    #proyectos .filtro ul { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px; padding: 0 16px; gap: 4px; scrollbar-width: none; -webkit-mask: linear-gradient(90deg, #000 88%, transparent); mask: linear-gradient(90deg, #000 88%, transparent); }
+    #proyectos .filtro ul::-webkit-scrollbar { display: none; }
+    #proyectos .filtro li { flex: none; }
+    #proyectos .todos { display: block; }
+    #proyectos .eje { white-space: nowrap; min-height: 44px; padding: 8px 10px; }
+    #proyectos .filtro li:first-child .eje { margin-left: -10px; }
+    #proyectos .filtro li:last-child { padding-right: 50px; }
+    #proyectos .grupo h3 { font-size: 0; margin: 0 0 8px; }
+    #proyectos .grupo h3 b { font-size: 17px; }
+    #proyectos .grupo + .grupo { margin-top: 26px; }
+    #proyectos .grilla, #proyectos .g-prod .grilla { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 16px; gap: 12px; margin: 0 -16px; padding: 9px 16px; scrollbar-width: none; }
+    #proyectos .grilla::-webkit-scrollbar { display: none; }
+    #proyectos .item { flex: 0 0 62%; scroll-snap-align: start; }
+    #proyectos .item .tarjeta { min-width: calc((100vw - 32px) * .62); }
+    #proyectos .item .pie { white-space: nowrap; min-height: 44px; }
+    #proyectos .pie u:not(.on) { display: none; }
+    #proyectos .panel { font-size: 16px; padding: 16px; }
+    /* Lo que no coincide se va y el resto ocupa su lugar */
+    #proyectos .item { transition: flex-basis .45s cubic-bezier(.16,1,.3,1), margin .45s cubic-bezier(.16,1,.3,1), opacity .25s, visibility .45s; }
+    #proyectos.filtrando .item:not(.si):not(.fija) { flex-basis: 0; margin-right: -12px; opacity: 0 !important; visibility: hidden; overflow: hidden; }
+    /* Alto de una fila: tarjeta 560/720 + nombre + señal; para animar el cierre del grupo */
+    #proyectos { --fila: calc((100vw - 32px) * .62 * 720 / 560 + 110px); }
+    #proyectos .grupo { max-height: var(--fila); transition: max-height .5s cubic-bezier(.16,1,.3,1), margin .5s cubic-bezier(.16,1,.3,1), opacity .25s, visibility .5s; }
+    #proyectos .grupo.vacio { max-height: 0; margin-top: 0 !important; opacity: 0; visibility: hidden; overflow: hidden; }
+    /* Productos: la invitación queda en una fila propia, debajo */
+    #proyectos .g-prod { display: block; max-height: none; }
+    #proyectos .g-prod h3 { margin: 0 0 8px; }
+    #proyectos .g-prod .grilla, #proyectos .g-prod h3 { max-height: var(--fila); transition: max-height .5s cubic-bezier(.16,1,.3,1), padding .5s, margin .5s, opacity .25s, visibility .5s; }
+    #proyectos .g-prod.vacio { max-height: none; opacity: 1; visibility: visible; overflow: visible; }
+    #proyectos .g-prod.vacio .grilla, #proyectos .g-prod.vacio h3, #proyectos .g-prod.vacio .avance { max-height: 0; padding-top: 0; padding-bottom: 0; margin-top: 0; margin-bottom: 0; opacity: 0; visibility: hidden; overflow: hidden; }
+    #proyectos .item.fija { margin-top: 20px; width: calc((100vw - 32px) * .62); }
+    #proyectos .cta { padding: 16px; font-size: 19px; }
+    /* Señal de deslizamiento: la muestra js/proyectos.js cuando la fila no entra */
+    #proyectos .avance { position: relative; height: 2px; margin-top: 10px; background: rgba(35, 35, 35, .25); overflow: hidden; }
+    #proyectos .avance.activa { display: block; }
+    #proyectos .avance span { position: absolute; inset: 0; background: var(--osc); transform-origin: 0 50%; transform: translateX(var(--x, 0px)) scaleX(var(--f, 1)); }
+    #proyectos .g-prod .avance { margin-bottom: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    #proyectos *, #proyectos *::before { animation: none !important; transition: none !important; }
+    .js #proyectos .item { opacity: 1; transform: none; }
+    .js #proyectos h2 .txt { clip-path: none; }
+    #proyectos .haz { display: none; }
+}

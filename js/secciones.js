@@ -152,7 +152,7 @@
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
   // El hero y el contacto no tienen link: al llegar a ellos no queda nada marcado
-  document.querySelectorAll('#hero, #que-hacemos, #proyectos, #alianzas, #equipo, #contacto').forEach(function (x) { act.observe(x); });
+  document.querySelectorAll('#inicio, #que-hacemos, #proyectos, #alianzas, #equipo, #contacto').forEach(function (x) { act.observe(x); });
 
   var menu = document.getElementById('navbarResponsive');
   document.querySelectorAll('#mainNav .nav-link[href^="#"]').forEach(function (a) {

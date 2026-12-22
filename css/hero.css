@@ -1,0 +1,94 @@
+/* ===== Hero del inicio (portado de demo-inicio-final.html, mismos tamaños, colores y tiempos) =====
+   Dos capas superpuestas con el mismo contenido: lila (#C3B7FF / #232323) y negra (#232323 / #F5F5F5).
+   El texto se alinea con el margen del sitio (--margen). Lo mueve js/hero.js; sin JavaScript se ve
+   la capa lila completa y quieta, con el texto (.est) y el isotipo (.iso-est) estáticos. */
+#inicio { position: relative; height: 100svh; min-height: 560px; max-height: 1000px; overflow: hidden; background: #232323; font-family: Lora, serif; }
+#inicio .capa { isolation: isolate; position: absolute; inset: 0; overflow: hidden; padding: 59px var(--margen) 0; display: flex; align-items: center; }
+#inicio .lila { --f: #C3B7FF; --z: #232323; --t: #CFFF92; --bs: #232323; --ls: #CFFF92; }
+#inicio .negro { --f: #232323; --z: #F5F5F5; --t: #3A3F35; --bs: #CFFF92; --ls: #232323; }
+#inicio .capa { background: var(--f); color: var(--z); }
+#inicio .arriba { z-index: 2; }
+/* Con JavaScript arranca en negro (como la demo); sin JavaScript queda la lila, que va encima en el HTML */
+.js #inicio:not(.vivo) .negro { z-index: 2; }
+
+/* Trama */
+#inicio .tr { position: absolute; left: 0; top: 0; height: 100%; width: 40svh; max-width: 400px; min-width: 224px; }
+#inicio .tf { fill: var(--t); }
+#inicio .tl { fill: var(--f); }
+
+/* Isotipo, haz y guía */
+#inicio .s { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+#inicio .n { fill: #CFFF92; }
+#inicio .z { fill: var(--z); }
+#inicio .ln { fill: none; stroke: #CFFF92; }
+#inicio .guia { fill: none; stroke: #F5F5F5; stroke-width: 1.4; stroke-dasharray: 4 4; opacity: .75; }
+#inicio .z0 { transition: fill .28s; }
+#inicio .r.viva .z0 { fill: #CFFF92; transition-duration: .08s; }
+#inicio .zona, #inicio .punto { fill: transparent; pointer-events: all; cursor: pointer; }
+#inicio .r path { pointer-events: all; cursor: pointer; }
+#inicio:not(.vivo) .s { display: none; }
+
+/* Texto */
+#inicio .x { position: relative; z-index: 1; width: 100%; }
+#inicio .so { margin: 0 0 .45em; font-size: clamp(1.3rem, 2.3vw, 1.9rem); line-height: 1.2; }
+#inicio .so em, #inicio .p em { font-weight: 500; }
+#inicio .h1 { margin: 0; font-family: Lora, serif; font-weight: 400; font-size: clamp(2rem, 7.3vw, 6.1rem); line-height: 1; color: inherit; text-transform: none; letter-spacing: normal; }
+#inicio .v { display: block; position: relative; height: 1.13em; white-space: nowrap; }
+#inicio .v i { position: absolute; left: 0; bottom: .52em; font-style: normal; line-height: 0; height: 0; white-space: pre; transition: transform .34s cubic-bezier(.2,.85,.25,1), opacity .3s; will-change: transform; }
+#inicio .v i.T { font: 900 1em/0 "Titillium Web", sans-serif; }
+#inicio .v i.I { font: italic 500 1.1em/0 Lora, serif; }
+#inicio .v i.R { font: 400 1.1em/0 Lora, serif; }
+#inicio .v i.B { font: 700 1.1em/0 Lora, serif; }
+#inicio .v i.C { font: italic 700 1.1em/0 Lora, serif; }
+#inicio .p .v i:not(.T) { font-size: 1em; }
+#inicio .p .v { height: calc(var(--ls-n, 1) * 1.5em); }
+#inicio .p .v i { bottom: auto; top: .75em; }
+#inicio .v i.K { color: var(--ls); }
+#inicio .v i.K::before { content: ""; position: absolute; z-index: -1; left: -.5px; top: -.52em; width: calc(var(--w) + 1px); height: 1.12em; background: var(--bs); }
+#inicio .v i u { display: inline-block; text-decoration: none; line-height: 0; }
+#inicio .v i.S { opacity: 1; }
+#inicio .v i.S u { color: transparent; }
+#inicio .v i.S::after { content: attr(data-s); position: absolute; left: 0; top: -.56em; width: var(--w); height: 1.1em; display: grid; place-items: center; background: var(--bs); color: var(--ls); font: 900 .84em/1 "Titillium Web", sans-serif; overflow: hidden; }
+#inicio .p { margin: 24px 0 0; font-size: clamp(1.12rem, 2vw, 1.55rem); line-height: 1.5; }
+
+/* Estático: sin JavaScript (y hasta que arranca) se ven .est y .iso-est; con JavaScript, las letras */
+
+#inicio .p .est { display: block; max-width: calc(66vw - var(--margen)); }
+#inicio .p .est em { font-style: italic; }
+#inicio .iso-est { position: absolute; z-index: 2; fill: var(--z); --w: min(230px, 15.5vw); width: var(--w); height: auto; left: calc(100vw - 2 * var(--margen) - var(--w) - 3.5vw); top: 50%; transform: translateY(-50%); }
+
+/* Botones */
+#inicio.osc .pausa { color: #F5F5F5; }
+#inicio .pausa { position: absolute; z-index: 4; right: 4px; bottom: 4px; width: 44px; height: 44px; display: grid; place-items: center; background: none; border: 0; padding: 0; color: #232323; opacity: .65; cursor: pointer; transition: color .4s; }
+#inicio .pausa:hover, #inicio .pausa:focus-visible { opacity: 1; }
+#inicio .pausa:focus-visible { outline: 2px solid #DB6D3C; outline-offset: -2px; border-radius: 50%; }
+#inicio .pausa span { width: 14px; height: 14px; border: solid; border-width: 0 4px; }
+#inicio .pausa[aria-pressed=true] span { width: 0; height: 0; border-width: 7px 0 7px 12px; border-color: transparent transparent transparent currentColor; }
+#inicio .tec { position: absolute; z-index: 5; border: 0; background: none; padding: 0; opacity: 0; pointer-events: none; width: 44px; height: 44px; }
+#inicio .tec:focus-visible { opacity: 1; outline: 2px solid #DB6D3C; outline-offset: 3px; border-radius: 50%; }
+#inicio button[hidden] { display: none; }
+#inicio.vivo .est, #inicio.vivo .p .est, #inicio.vivo .iso-est, #inicio:not(.vivo) .v[data-t] { display: none; }
+
+@media (max-width: 991.98px) {
+    #inicio .capa { align-items: flex-end; padding-bottom: 58px; }
+    #inicio .tr { width: clamp(90px, 25vw, 190px); min-width: 0; }
+    #inicio .h1 { font-size: min(10.6vw, 5.2rem); }
+    #inicio .p { margin-top: 12px; }
+    #inicio { max-height: 900px; }
+    #inicio .p .est { max-width: none; }
+    /* Isotipo estático "colgado" sobre el título, centrado a la derecha de la trama */
+    #inicio .iso-est { --tw: clamp(90px, 25vw, 190px); --w: min(36vw, 240px, 30svh); top: auto; bottom: calc(100% + 30px); transform: none; left: calc(var(--tw) + (100vw - var(--tw) - var(--w)) / 2 - var(--margen)); }
+}
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 991.98px) {
+    #inicio { min-height: 280px; }
+    #inicio .capa { align-items: center; padding-bottom: 0; }
+    #inicio .tr { width: 112px; }
+    #inicio .h1 { font-size: min(6.5vw, 14svh); }
+    #inicio .so { font-size: 1.05rem; margin-bottom: .25em; }
+    #inicio .p { font-size: 1rem; margin-top: 2px; }
+    #inicio .iso-est { --w: min(18vw, 140px); bottom: auto; top: 50%; transform: translateY(-50%); left: calc(100vw - 2 * var(--margen) - var(--w) - 10px); }
+}
+@media (prefers-reduced-motion: reduce) {
+    #inicio *, #inicio *::before, #inicio *::after { animation: none !important; transition: none !important; }
+    .js #inicio:not(.vivo) .negro { z-index: auto; }
+}

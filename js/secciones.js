@@ -14,8 +14,8 @@
   function simbolo() { return SIM[Math.random() * SIM.length | 0]; }
 
   // Dirección del scroll: .sube invierte el sentido de la luz al volver
-  var yAnt = scrollY, sube = false;
-  addEventListener('scroll', function () { var y = scrollY; if (y !== yAnt) { sube = y < yAnt; yAnt = y; } }, { passive: true });
+  var yAnt = scrollY, sube = false, tMovio = 0;
+  addEventListener('scroll', function () { var y = scrollY; if (y !== yAnt) { sube = y < yAnt; yAnt = y; tMovio = performance.now(); } }, { passive: true });
 
   // Un elemento que salió por completo de la pantalla queda listo para el regreso
   function limpiar(r) {
@@ -35,6 +35,9 @@
   function regresar(r) {
     var ahora = performance.now();
     if (!r.listo || ahora - r.ult < 1200) return;
+    // soloSube: solo si se viene subiendo (un deslizamiento horizontal o un filtro no cuentan)
+    if (r.soloSube && (!sube || ahora - tMovio > 500)) return;
+    if (r.puede && !r.puede(r.x)) return;
     r.listo = false; r.ult = ahora;
     limpiar(r);
     var x = r.x;
@@ -50,7 +53,8 @@
   // escalon (opcional): demora entre los que entran juntos, en ms
   // vuelta (opcional): versión corta al regresar; puede devolver una función que la deja quieta
   // umbral (opcional): fracción visible para contar como adentro (.3 si no se da)
-  function mirar(sel, margen, f, escalon, vuelta, umbral) {
+  // extra (opcional): { soloSube: true, puede: función que puede frenar el regreso }
+  function mirar(sel, margen, f, escalon, vuelta, umbral, extra) {
     var o = new IntersectionObserver(function (es) {
       var k = 0;
       es.forEach(function (e) {
@@ -70,7 +74,8 @@
       });
     }, { rootMargin: '0px 0px -' + margen + ' 0px', threshold: umbral == null ? .3 : umbral });
     document.querySelectorAll(sel).forEach(function (x) {
-      var r = x._r = { x: x, vio: false, listo: false, dentro: false, ult: 0, timers: [], vuelta: vuelta };
+      var r = x._r = { x: x, vio: false, listo: false, dentro: false, ult: 0, timers: [], vuelta: vuelta,
+                       soloSube: extra && extra.soloSube, puede: extra && extra.puede };
       r.luego = function (fn, ms) { r.timers.push(setTimeout(fn, ms)); };
       o.observe(x);
       if (vuelta && !quieto) fuera.observe(x);
@@ -103,7 +108,33 @@
     return function () { x.querySelector('.ico').classList.remove('S'); };
   });
 
-  // Para js/nosotros.js y js/proyectos.js
+  // Destello al subir en los nombres de Proyectos y de Equipo: una copia del nombre (oculta para
+  // lectores de pantalla) en #232323 sobre #CFFF92, que una franja recorre de derecha a izquierda.
+  // En una misma fila, 90 ms entre uno y otro, empezando por el de la derecha.
+  var NOMBRES = '#proyectos .pie b, #equipo .card-title';
+  document.querySelectorAll(NOMBRES).forEach(function (n) {
+    var d = document.createElement('span');
+    d.className = 'dest'; d.setAttribute('aria-hidden', 'true');
+    d.innerHTML = n.innerHTML;
+    n.appendChild(d);
+  });
+  function libre(n) { // sin mouse ni foco encima, tarjeta cerrada y no escondida por un filtro
+    var c = n.closest('.item, .card');
+    if (!c || c.matches(':hover') || c.contains(document.activeElement)) return false;
+    if (c.classList.contains('abierta')) return false;
+    if (c.classList.contains('item') && document.getElementById('proyectos').classList.contains('filtrando') && !c.classList.contains('si')) return false;
+    return true;
+  }
+  mirar(NOMBRES, '5%', null, 0, function (n) {
+    var a = n.getBoundingClientRect(), k = 0;
+    document.querySelectorAll(NOMBRES).forEach(function (o) {
+      var b = o.getBoundingClientRect();
+      if (o !== n && Math.abs(b.top - a.top) < 24 && b.left > a.left && b.bottom > 0 && b.top < innerHeight && libre(o)) k++;
+    });
+    n.style.setProperty('--d', k * 90 + 'ms');
+  }, 1, { soloSube: true, puede: libre });
+
+
   window.Reflejar = { mirar: mirar, simbolo: simbolo, quieto: quieto };
 })();
 

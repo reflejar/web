@@ -867,3 +867,11 @@ footer .logotipo { display: inline-block; width: 150px; height: auto; margin: 8p
     #footer { padding-bottom: max(22px, env(safe-area-inset-bottom)); }
     #footer .pie { padding-top: 22px; }
 }
+
+/* ===== Destello al subir en los nombres de Proyectos y Equipo (js/secciones.js) =====
+   .dest es una copia del nombre encima del original; solo se ve mientras pasa la franja */
+#proyectos .pie b { position: relative; }
+:is(#proyectos .pie b, #equipo .card-title) > .dest { position: absolute; inset: 0 auto auto 0; width: max-content; transform: none; background: #CFFF92; color: #232323; pointer-events: none; clip-path: inset(0 0 0 100%); white-space: inherit; }
+:is(#proyectos .pie b, #equipo .card-title).regreso > .dest { animation: dest .4s linear var(--d, 0ms) both; }
+@keyframes dest { 0% { clip-path: inset(0 0 0 100%); } 35% { clip-path: inset(0 0 0 45%); } 65% { clip-path: inset(0 45% 0 0); } 100% { clip-path: inset(0 100% 0 0); } }
+@media (prefers-reduced-motion: reduce) { :is(#proyectos .pie b, #equipo .card-title) > .dest { display: none; } }

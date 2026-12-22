@@ -593,3 +593,10 @@ html { scroll-padding-top: 76px; }
 
 /* Logotipo del pie en SVG: 150px de dibujo, alineado al borde derecho de la columna */
 footer .logotipo { display: inline-block; width: 150px; height: auto; margin: 8px 0 8px; vertical-align: middle; }
+
+/* Logos de "Trabajamos con" con originales sin margen: la caja reproduce la de los PNG de 340x120
+   y el relleno, el margen que traían, así el tamaño visual no cambia */
+#alianzas .logo-n { width: 340px; max-width: 100%; height: auto; aspect-ratio: 340 / 120; box-sizing: border-box; object-fit: contain; }
+#alianzas .logo-salta { padding: 5.88% 5.88% 6.18% 5.88%; }
+#alianzas .logo-inia { padding: 4.71% 24.12% 4.71% 23.82%; }
+#alianzas .logo-ilda { padding: 6.18% 14.71% 6.18% 14.71%; }

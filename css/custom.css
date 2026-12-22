@@ -2,13 +2,6 @@
    y respeta los bordes seguros. Los fondos siguen de borde a borde. */
 :root { --margen: max(clamp(16px, 5vw, 76px), (100vw - 1320px) / 2, env(safe-area-inset-left), env(safe-area-inset-right)); }
 
-#hero {
-    display: flex;
-    align-items: center;
-    /* justify-content: center; */
-    height: 50vh; /* Ajusta la altura según tus necesidades */
-}
-
 
 
 @media (min-width: 1200px) {
@@ -76,43 +69,6 @@
     text-transform: uppercase;
 }
 
-/* Ondas verdes al fondo del hero */
-#hero {
-    position: relative;
-    overflow: hidden;
-}
-#hero .hero-ondas {
-    position: absolute;
-    top: 0;
-    left: 0;
-    height: 100%;
-    width: auto;
-    z-index: 0;
-    pointer-events: none;
-}
-/* Trama en SVG (patrón de la demo final): se repite sin línea ni rombos en la unión.
-   Computadora: 0.4 del alto del hero, como la imagen anterior (escala .93 con 800px de alto).
-   Celular: 96px de ancho y escala .56 (se agranda con --s entre 576 y 991px). */
-#hero .hero-trama { display: block; height: 100%; }
-#hero .hero-trama-compu { width: auto; aspect-ratio: 344 / 860; }
-#hero .hero-trama-cel { display: none; }
-@media (max-width: 991.98px) {
-    #hero .hero-trama-compu { display: none; }
-    #hero .hero-trama-cel { display: block; width: calc(96px * var(--s, 1)); }
-}
-#hero .container {
-    position: relative;
-    z-index: 1;
-}
-
-
-
-@media (min-width: 992px) {
-    #hero h1 {
-        font-size: 6rem;
-    }
-}
-
 /* Equipo: color del nombre por posición (sobrevive al orden aleatorio) */
 #equipo .row:nth-of-type(1) .col-lg-4:nth-child(odd) .card-title,
 #equipo .row:nth-of-type(2) .col-lg-4:nth-child(even) .card-title {
@@ -121,171 +77,6 @@
 #equipo .row:nth-of-type(1) .col-lg-4:nth-child(even) .card-title,
 #equipo .row:nth-of-type(2) .col-lg-4:nth-child(odd) .card-title {
     color: #CFFF92;
-}
-
-/* ===== Hero: letras vivas (portado de demo-hero-reflejar-v3.html) ===== */
-#hero .somos {
-    margin: 0 0 .5em;
-    font: 400 clamp(1.3rem, 2.3vw, 1.9rem)/1.2 Lora, serif;
-}
-/* El tamaño del título sale del ancho real de la columna: el peor caso
-   (letra más ancha en cada posición) mide ≈9.1em. */
-#hero .hero-titular {
-    container-type: inline-size;
-}
-#hero h1 {
-    margin: 0;
-    font-size: clamp(2rem, calc((100vw - 1.5rem) / 9.2), 6rem);
-    font-size: clamp(2rem, calc(100cqi / 9.2), 6rem);
-    line-height: 1.2;
-    font-weight: 400;
-}
-
-/* Cada letra es una pieza suelta sobre la misma línea base */
-#hero .vivo { display: block; white-space: nowrap; position: relative; letter-spacing: 0; text-transform: none; }
-#hero .vivo.en-linea { display: inline-block; }
-#hero .vivo > span { line-height: 0; }
-#hero h1 .vivo { height: 1.2em; }
-#hero .vivo .l { display: inline-block; width: 0; white-space: pre; line-height: 0; transition: transform .42s cubic-bezier(.2,.85,.25,1); }
-#hero .vivo .g { display: inline-block; line-height: 0; transform-origin: 50% 0; }
-#hero .R { font-family: Lora, serif; font-weight: 400; font-style: normal; }
-#hero .I { font-family: Lora, serif; font-weight: 500; font-style: italic; }
-#hero .B { font-family: Lora, serif; font-weight: 700; font-style: normal; }
-#hero .C { font-family: Lora, serif; font-weight: 700; font-style: italic; }
-#hero .T { font-family: "Titillium Web", sans-serif; font-weight: 900; font-style: normal; }
-/* 1.1em: el mismo valor que `escala` en js/hero.js. Si cambia uno, cambia el otro. */
-#hero h1 .R, #hero h1 .I, #hero h1 .B, #hero h1 .C { font-size: 1.1em; }
-/* Letra en corrección: símbolo flúor sobre bloque oscuro, como texto seleccionado */
-#hero .vivo .g.S { font: 900 .86em/1.06 "Titillium Web", sans-serif; background: #232323; color: #CFFF92; text-align: center; overflow: hidden; }
-
-/* Botón de pausa (lo muestra js/hero.js; sin JS queda oculto) */
-#hero .hero-pausa {
-    position: absolute;
-    right: 4px;
-    bottom: 4px;
-    z-index: 2;
-    width: 44px;
-    height: 44px;
-    padding: 0;
-    display: grid;
-    place-items: center;
-    background: none;
-    border: 0;
-    color: #232323;
-    opacity: .6;
-    cursor: pointer;
-}
-#hero .hero-pausa:hover, #hero .hero-pausa:focus-visible { opacity: 1; }
-#hero .hero-pausa:focus-visible { outline: 2px solid #232323; outline-offset: -4px; border-radius: 4px; }
-/* Dos barras en marcha, triángulo en pausa: 14px de dibujo */
-#hero .hero-pausa .ic { width: 14px; height: 14px; box-sizing: border-box; border-left: 4px solid currentColor; border-right: 4px solid currentColor; margin-left: 0; }
-#hero .hero-pausa.en-pausa .ic { width: 0; height: 0; border-style: solid; border-color: transparent; border-left-color: currentColor; border-width: 7px 0 7px 12px; margin-left: 2px; }
-
-@media (prefers-reduced-motion: reduce) {
-    #hero * { animation: none !important; transition: none !important; }
-}
-
-/* ===== Hero: isotipo (demo v8). La luz llega primero: llena de verde y deja negro a su paso ===== */
-#hero .iso-luz { stroke-width: 34; }
-#hero .iso-neon, #hero .iso-foco { fill: #CFFF92; opacity: 0; }
-#hero .iso-sombra { opacity: 0; }
-#hero .iso-luz { fill: none; stroke: #CFFF92; opacity: 0; }
-#hero .base path, #hero .base circle, #hero .iso-haz { transform-box: view-box; }
-#hero .iso-haz, #hero .iso-neon, #hero .iso-rayo { transform-origin: var(--o); }
-#hero .iso-haz-1 { --o: 27.23px 58.63px; --a: -44.8deg; }
-#hero .iso-haz-2 { --o: 33px 53.48px; --a: -14.9deg; }
-#hero .iso-haz-3 { --o: 33px 62.83px; --a: 0deg; }
-#hero .iso-haz-4 { --o: 33px 72.32px; --a: 15deg; }
-#hero .iso-haz-5 { --o: 26.51px 67.84px; --a: 45deg; }
-#hero .iso-punto, #hero .iso-foco, #hero .iso-sombra { transform-origin: 11.72px 62.75px; }
-#hero .iso-punto { animation: iso-punto .45s cubic-bezier(.16,1,.3,1) .1s both; }
-#hero .iso-barra { transform-origin: 37px 62.75px; animation: iso-barra .6s cubic-bezier(.16,1,.3,1) .25s both; }
-#hero .iso-foco { animation: iso-foco .62s .5s; }
-#hero .iso-sombra { animation: iso-sombra .62s .5s; }
-#hero .iso-neon { animation: iso-neon .95s .68s both; }
-#hero .iso-rayo { animation: iso-rayo .62s cubic-bezier(.6,0,.15,1) .96s both; }
-#hero .iso-haz { animation: iso-golpe .9s .68s; }
-@keyframes iso-punto { from { transform: scale(0); } }
-@keyframes iso-barra { from { transform: scaleY(0); } }
-@keyframes iso-foco { 0% { opacity: 1; transform: scale(0); animation-timing-function: cubic-bezier(.16,1,.3,1); } 45%, 99% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1); } }
-@keyframes iso-sombra { 0%, 30% { opacity: 1; transform: scale(0); animation-timing-function: cubic-bezier(.6,0,.15,1); } 100% { opacity: 1; transform: scale(1); } }
-@keyframes iso-neon { 0% { opacity: 1; transform: rotate(var(--a)) scale(0,1) rotate(calc(var(--a)*-1)); animation-timing-function: cubic-bezier(.16,1,.3,1); } 60%, 94% { opacity: 1; transform: rotate(var(--a)) scale(1,1) rotate(calc(var(--a)*-1)); } 95%, 100% { opacity: 0; transform: rotate(var(--a)) scale(1,1) rotate(calc(var(--a)*-1)); } }
-@keyframes iso-rayo { from { transform: rotate(var(--a)) scale(0,1) rotate(calc(var(--a)*-1)); } to { transform: rotate(var(--a)) scale(1,1) rotate(calc(var(--a)*-1)); } }
-@keyframes iso-golpe { 0% { transform: rotate(var(--a)) scale(1,1) rotate(calc(var(--a)*-1)); animation-timing-function: cubic-bezier(.16,1,.3,1); } 45% { transform: rotate(var(--a)) scale(1.12,1) rotate(calc(var(--a)*-1)); animation-timing-function: cubic-bezier(.5,0,.2,1); } 100% { transform: rotate(var(--a)) scale(1,1) rotate(calc(var(--a)*-1)); } }
-
-
-
-/* Tamaño y lugar. --w es el ancho de la caja del SVG (viewBox 105x125.5, con 2 unidades
-   de margen por lado); todo se ubica en esas unidades para que escale junto. */
-#hero .hero-iso {
-    --w: 183px;                       /* 40% más que antes */
-    position: relative;
-    height: 517px;                    /* el mismo alto que ocupaba la imagen original */
-}
-#hero .hero-iso .base {
-    position: absolute;
-    z-index: 1;
-    left: calc(var(--w) * -2 / 105);                 /* el punto queda donde empieza la columna */
-    top: calc(264px - var(--w) * 62.75 / 105);       /* el centro, a la altura de antes */
-    width: var(--w);
-    height: calc(var(--w) * 125.5 / 105);
-    overflow: visible;
-}
-/* Líneas punteadas, por detrás: la vertical sale de la barra y la horizontal del rayo central
-   hasta el borde del hero (que recorta con overflow:hidden). Se revelan con clip-path desde el
-   isotipo hacia afuera (scale estiraría los guiones). */
-#hero .hero-linea { position: absolute; z-index: 0; }
-#hero .hero-linea-v { left: calc(var(--w) * 35.24 / 105 - 1px); top: 0; }
-#hero .hero-linea-h { left: calc(var(--w) * 93 / 105); top: 263px; }
-#hero .hero-linea-v { animation: hero-linea-v .7s cubic-bezier(.16,1,.3,1) 1.3s both; }
-#hero .hero-linea-h { animation: hero-linea-h .7s cubic-bezier(.16,1,.3,1) 1.3s both; }
-@keyframes hero-linea-v { from { clip-path: inset(51.06% 0 48.94% 0); } to { clip-path: inset(0); } }
-@keyframes hero-linea-h { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
-/* 992-1199px: la columna empieza en 50vw+332px; el isotipo se achica para que los rayos
-   no se corten contra el borde derecho. Al título le quedan siempre 24px o más. */
-@media (min-width: 992px) and (max-width: 1199.98px) {
-    #hero .hero-iso { --w: min(183px, calc(50vw - 348px)); }
-}
-/* ===== Hero en celular y tablet (menos de 992px), según la demo final a 390px =====
-   Isotipo arriba, texto anclado abajo. --s agranda isotipo y trama entre 576 y 991px en la
-   misma proporción en que crece el título (que sale del ancho con cqi). */
-@media (max-width: 991.98px) {
-    #hero { --s: 1; align-items: stretch; }
-    #hero.min-vh-100 { height: 100svh; min-height: 560px !important; max-height: 860px; }
-    #hero .container { max-width: none; padding: 59px 0 76px; }
-    #hero .container > .row { flex: 1 1 auto; flex-direction: column; flex-wrap: nowrap; margin: 0; }
-    #hero .container > .row > * { padding: 0; }
-    /* La zona del isotipo ocupa lo que deja el texto, de borde a borde de la pantalla */
-    #hero .col-lg-2 { flex: 1 1 auto; position: relative; min-height: calc(190px * var(--s)); margin-bottom: 14px; }
-    #hero .col-lg-10.align-self-center { flex: none; align-self: stretch !important; padding: 0 0 0 var(--margen); }
-    /* El ancho de la columna del título es el de antes: así su tamaño no cambia */
-    #hero .hero-titular { width: calc(100vw - 28px); }
-    /* Isotipo: 176px de alto; el borde izquierdo de la barra a 89px del borde de la pantalla */
-    #hero .hero-iso { --w: calc(147.25px * var(--s)); position: absolute; inset: 0; height: auto; margin: 0; }
-    #hero .hero-iso .base { left: calc(89px * var(--s) - var(--w) * 28.74 / 105); top: calc(54% - var(--w) * 62.75 / 105); }
-    /* Líneas: la vertical sale de la barra y termina antes de "somos Reflejar";
-       la horizontal sale del rayo central hasta el borde derecho */
-    #hero .hero-linea-v { left: calc(89px * var(--s) + var(--w) * 8.5 / 105 - 1px); top: 0; height: 100%; animation-name: hero-linea-v-cel; }
-    #hero .hero-linea-h { left: calc(89px * var(--s) + var(--w) * 64.26 / 105); top: calc(54% - 1px); }
-    /* Texto */
-    #hero .somos { font-size: 1.3rem; line-height: 1.1; margin: 0 0 13px; }
-    #hero h1 { line-height: 1; }
-    #hero h1 .vivo { height: 1em; }
-    #hero h1 .vivo + .vivo { margin-top: .02em; }
-    #hero .col-lg-12.mt-3 { margin-top: 16px !important; }
-    #hero .col-lg-12.mt-3 p { margin: 0; font-size: 1.09rem !important; line-height: 1.42; max-width: 20em; text-wrap: balance; }
-    #hero .hero-pausa { right: 4px; bottom: 4px; }
-}
-@keyframes hero-linea-v-cel { from { clip-path: inset(54% 0 46% 0); } to { clip-path: inset(0); } }
-/* Entre 576 y 991px la demo queda chica: todo crece en proporción y el alto no se limita */
-@media (min-width: 576px) and (max-width: 991.98px) {
-    #hero { --s: 1.42; }
-    #hero .hero-titular { width: 512px; }
-    #hero.min-vh-100 { height: auto; max-height: none; min-height: max(100svh, 560px) !important; }
-}
-@media (min-width: 768px) and (max-width: 991.98px) {
-    #hero { --s: 1.91; }
-    #hero .hero-titular { width: 692px; }
 }
 
 /* ===== Equipo: los nombres se achican solo donde no entran ===== */
@@ -643,42 +434,14 @@ html { scroll-padding-top: 76px; }
 footer .logotipo { display: inline-block; width: 150px; height: auto; margin: 8px 0 8px; vertical-align: middle; }
 
 
-/* ===== Celular acostado: poca altura y menos de 992px de ancho =====
-   Texto a la izquierda, isotipo a la derecha, todo en una pantalla. */
-@media (orientation: landscape) and (max-height: 500px) and (max-width: 991px) {
-    /* min-vh-100 de Bootstrap trae !important: hace falta para ganarle */
-    #hero.min-vh-100 { height: 100svh; min-height: 300px !important; max-height: none; }
-    #hero .container { padding: 59px max(28px, env(safe-area-inset-right)) 0 var(--margen); }
-    #hero .hero-titular { width: auto; }
-    #hero .container > .row { flex-direction: row; align-items: center; justify-content: space-between; gap: 24px; }
-    #hero .hero-trama-cel { width: 112px; }
-    /* align-self-center y order-first de Bootstrap también traen !important */
-    #hero .col-lg-10.align-self-center { flex: 1 1 0; width: auto; min-width: 0; padding: 0; align-self: center !important; }
-    #hero .col-lg-2 { order: 2 !important; flex: none; width: auto; min-height: 0; margin: 0; position: static; }
-    #hero .hero-iso { position: relative; inset: auto; height: min(48svh, 200px); aspect-ratio: 105 / 125.5; }
-    #hero .hero-iso .base { left: 0; top: 0; width: 100%; height: 100%; }
-    #hero .hero-linea { display: none; }
-    #hero .somos { font-size: 1.15rem; margin: 0 0 8px; }
-    #hero h1 { font-size: min(6.6vw, 14.5svh, 3.5rem); }
-    #hero .col-lg-12.mt-3 { margin-top: 12px !important; }
-    #hero .col-lg-12.mt-3 p { font-size: 1.05rem !important; max-width: min(24em, 52vw); }
-}
 
 /* Bordes seguros (viewport-fit=cover): sin muesca, env() vale 0 y nada cambia */
 /* Contenedores de Bootstrap: el margen único en lugar de su ancho máximo y su padding.
    .row resta y .col suma el mismo medio gutter, así que el contenido arranca en el margen. */
 .container { max-width: none; padding-left: var(--margen); padding-right: var(--margen); }
-/* Hero en computadora: solo el texto se alinea con el margen; el isotipo queda donde estaba
-   (borde derecho del contenedor de Bootstrap) y el título no crece ni lo toca */
 @media (min-width: 992px) {
-    #hero .container { padding-right: calc((100% - 960px) / 2 + 12px); }
     #mainNav .navbar-collapse { justify-content: flex-end; }
 }
-@media (min-width: 992px) and (max-width: 1199.98px) {
-    #hero h1 { font-size: clamp(2rem, min(776px / 9.2, 100cqi / 9.2), 6rem); }
-}
-@media (min-width: 1200px) { #hero .container { padding-right: calc((100% - 1140px) / 2 + 12px); } }
-@media (min-width: 1400px) { #hero .container { padding-right: calc((100% - 1320px) / 2 + 12px); } }
 
 /* ===== Proyectos y productos con el celular acostado ===== */
 @media (orientation: landscape) and (max-height: 500px) and (max-width: 991px) {

@@ -13,7 +13,7 @@ Sitio de Reflejar (https://somosreflej.ar) en una sola página estática.
 
 ## Secciones
 
-- `#hero` — portada
+- `#inicio` — portada (css/hero.css y js/hero.js)
 - `#que-hacemos` — qué hace Reflejar: servicios y ejes de trabajo
 - `#proyectos` — siete placas verticales, una por proyecto
 - `#alianzas` — logos de las organizaciones con las que trabaja

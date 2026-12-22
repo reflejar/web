@@ -638,3 +638,13 @@ footer .logotipo { display: inline-block; width: 150px; height: auto; margin: 8p
 :is(#proyectos .pie b, #equipo .card-title).regreso > .dest { animation: dest .4s linear var(--d, 0ms) both; }
 @keyframes dest { 0% { clip-path: inset(0 0 0 100%); } 35% { clip-path: inset(0 0 0 45%); } 65% { clip-path: inset(0 45% 0 0); } 100% { clip-path: inset(0 100% 0 0); } }
 @media (prefers-reduced-motion: reduce) { :is(#proyectos .pie b, #equipo .card-title) > .dest { display: none; } }
+
+/* Botón del menú (celular): píldora lila de marca y rayas oscuras, en todos los estados.
+   Las utilidades bg-primary y text-white de Bootstrap traen !important. El foco usa un anillo
+   doble (oscuro y flúor) para verse sobre la barra, sobre lila, sobre negro y sobre blanco. */
+#mainNav .navbar-toggler,
+#mainNav .navbar-toggler:hover,
+#mainNav .navbar-toggler:focus,
+#mainNav .navbar-toggler:active { background-color: #C3B7FF !important; color: #232323 !important; }
+#mainNav .navbar-toggler:focus { box-shadow: none; }
+#mainNav .navbar-toggler.navbar-toggler:focus-visible { box-shadow: 0 0 0 2px #232323, 0 0 0 4px #CFFF92; outline: none; }

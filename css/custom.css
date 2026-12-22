@@ -590,3 +590,6 @@ html { scroll-padding-top: 76px; }
     #mainNav .nav-item { margin-left: 0 !important; margin-right: 0 !important; }
     #mainNav .navbar-end { margin-left: clamp(0px, 2vw - 4px, 32px); }
 }
+
+/* Logotipo del pie en SVG: 150px de dibujo, alineado al borde derecho de la columna */
+footer .logotipo { display: inline-block; width: 150px; height: auto; margin: 8px 0 8px; vertical-align: middle; }

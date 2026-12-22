@@ -156,7 +156,7 @@
   Promise.all(Object.keys(FUENTES).map(function (e) { return document.fonts.load(FUENTES[e]); })).then(function () {
     hero.querySelectorAll('.vivo').forEach(function (el) { piezas[el.dataset.id] = crear(el); });
     boton.hidden = false;
-    boton.onclick = function () { pausado = !pausado; boton.textContent = pausado ? 'Reanudar' : 'Pausar'; actualizar(); };
+    boton.onclick = function () { pausado = !pausado; boton.classList.toggle('en-pausa', pausado); boton.setAttribute('aria-label', pausado ? 'Reanudar animación' : 'Pausar animación'); actualizar(); };
     document.addEventListener('visibilitychange', actualizar);
     quieto.addEventListener('change', actualizar);
     actualizar();

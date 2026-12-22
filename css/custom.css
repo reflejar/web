@@ -157,20 +157,25 @@
 /* Botón de pausa (lo muestra js/hero.js; sin JS queda oculto) */
 #hero .hero-pausa {
     position: absolute;
-    right: 1rem;
-    bottom: 1rem;
+    right: 4px;
+    bottom: 4px;
     z-index: 2;
-    padding: .35rem .9rem;
-    font: 500 .85rem/1 Lora, serif;
-    font-style: italic;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    background: none;
+    border: 0;
     color: #232323;
-    background: rgba(245, 245, 245, .55);
-    border: 1px solid #232323;
-    border-radius: 99px;
+    opacity: .6;
     cursor: pointer;
 }
-#hero .hero-pausa:hover { background: #F5F5F5; }
-#hero .hero-pausa:focus-visible { outline: 2px solid #232323; outline-offset: 3px; }
+#hero .hero-pausa:hover, #hero .hero-pausa:focus-visible { opacity: 1; }
+#hero .hero-pausa:focus-visible { outline: 2px solid #232323; outline-offset: -4px; border-radius: 4px; }
+/* Dos barras en marcha, triángulo en pausa: 14px de dibujo */
+#hero .hero-pausa .ic { width: 14px; height: 14px; box-sizing: border-box; border-left: 4px solid currentColor; border-right: 4px solid currentColor; margin-left: 0; }
+#hero .hero-pausa.en-pausa .ic { width: 0; height: 0; border-style: solid; border-color: transparent; border-left-color: currentColor; border-width: 7px 0 7px 12px; margin-left: 2px; }
 
 @media (prefers-reduced-motion: reduce) {
     #hero * { animation: none !important; transition: none !important; }
@@ -263,7 +268,7 @@
     #hero h1 .vivo + .vivo { margin-top: .02em; }
     #hero .col-lg-12.mt-3 { margin-top: 16px !important; }
     #hero .col-lg-12.mt-3 p { margin: 0; font-size: 1.09rem !important; line-height: 1.42; max-width: 20em; text-wrap: balance; }
-    #hero .hero-pausa { right: 14px; bottom: 16px; }
+    #hero .hero-pausa { right: 4px; bottom: 4px; }
 }
 @keyframes hero-linea-v-cel { from { clip-path: inset(54% 0 46% 0); } to { clip-path: inset(0); } }
 /* Entre 576 y 991px la demo queda chica: todo crece en proporción y el alto no se limita */
@@ -576,4 +581,12 @@ html { scroll-padding-top: 76px; }
 
 @media (prefers-reduced-motion: reduce) {
     #mainNav .lk, .btn.bt, .bt .fl { transition: none !important; }
+}
+
+/* Menú de escritorio: se reparte según su contenido, sin posiciones fijas */
+@media (min-width: 992px) {
+    #mainNav .navbar-end { position: static; right: auto !important; }
+    #mainNav .navbar-nav { align-items: center; flex-wrap: nowrap; gap: clamp(16px, 2.2vw, 32px); }
+    #mainNav .nav-item { margin-left: 0 !important; margin-right: 0 !important; }
+    #mainNav .navbar-end { margin-left: clamp(0px, 2vw - 4px, 32px); }
 }

@@ -36,3 +36,27 @@
     icono(x, n);
   });
 })();
+
+// Menú: marca la sección visible (aria-current) y cierra el menú desplegado al elegir
+(function () {
+  var L = [].slice.call(document.querySelectorAll('#mainNav .lk[href^="#"]'));
+  if (!L.length || !('IntersectionObserver' in window)) return;
+  var act = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      L.forEach(function (a) {
+        if (a.getAttribute('href') === '#' + e.target.id) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      });
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  // El hero y el contacto no tienen link: al llegar a ellos no queda nada marcado
+  document.querySelectorAll('#hero, #que-hacemos, #proyectos, #alianzas, #equipo, #contacto').forEach(function (x) { act.observe(x); });
+
+  var menu = document.getElementById('navbarResponsive');
+  document.querySelectorAll('#mainNav .nav-link[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      if (menu && menu.classList.contains('show') && window.bootstrap) bootstrap.Collapse.getOrCreateInstance(menu).hide();
+    });
+  });
+})();
